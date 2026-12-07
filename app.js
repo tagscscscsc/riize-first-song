@@ -183,6 +183,7 @@
       document.body.style.setProperty("--album-ink", "var(--draw-ink)");
       document.querySelector('meta[name="theme-color"]').content = "#fff2e6";
     }
+    resetPhoto();
     setBusy(true);
     const track = pick(pool);
     last = track;
@@ -217,12 +218,51 @@
     resultImage = poster.toDataURL("image/png");
   }
   let resultImage = "";
+  let photoUrl = "";
+  let photoVersion = 0;
+  function resetPhoto() {
+    photoVersion++;
+    if (photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl = "";
+    $("resultPhoto").value = "";
+    $("save").disabled = false;
+  }
+  $("changeCover").onclick = () => $("resultPhoto").click();
+  $("resultPhoto").onchange = async event => {
+    const file = event.target.files[0];
+    if (!file || !current || busy) return;
+    const version = ++photoVersion;
+    const url = URL.createObjectURL(file);
+    $("save").disabled = true;
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      if (version !== photoVersion) return;
+      preparePoster(current, image, currentMode);
+      els.cover.src = url;
+      els.cover.alt = "직접 선택한 앨범 표지";
+      els.cover.hidden = false;
+      els.coverFallback.hidden = true;
+      if (photoUrl) URL.revokeObjectURL(photoUrl);
+      photoUrl = url;
+    } catch {
+      if (version === photoVersion) toast("이 사진을 열 수 없어요. 다른 이미지를 선택해 주세요.");
+    } finally {
+      if (photoUrl !== url) URL.revokeObjectURL(url);
+      if (version === photoVersion) {
+        event.target.value = "";
+        $("save").disabled = false;
+      }
+    }
+  };
   function saveCard() {
     if (!busy && resultImage) showPoster(resultImage);
   }
   $("redraw").onclick = () => { if (currentMode) draw(currentMode); };
   const landingTitle = els.heading.textContent;
   $("homeButton").onclick = () => {
+    resetPhoto();
     current = currentMode = null;
     resultImage = "";
     document.body.classList.remove("has-result");
@@ -249,7 +289,7 @@
     if (currentMode === "lucky" && current.selectedVerse) {
       text += `\n🍀 "${current.selectedVerse.lyric.replace(/\n/g, " ")}"`;
     }
-    const url = location.protocol.startsWith("http") ? "https://riize-first-song.pages.dev/?card=group" : undefined;
+    const url = location.protocol.startsWith("http") ? "https://riize-first-song.pages.dev/?card=track-team" : undefined;
     return { text, url };
   }
 

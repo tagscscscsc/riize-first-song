@@ -335,3 +335,6 @@ h1,.lead { word-break:keep-all; }
 body:not(.has-result) .foot { color:var(--draw-ink); border-color:var(--draw-line); }
 #nickname, #nickname::placeholder { color:var(--draw-ink); }
 body:not(.has-result) :focus-visible { outline-color:var(--draw-ink); }
+
+button.cover-wrap,.preview-button { display:block; border:0; padding:0; cursor:pointer; }
+.preview-button { width:min(100%,360px); margin:auto; background:transparent; }
