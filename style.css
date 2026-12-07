@@ -234,11 +234,11 @@ h1, .eyebrow, .title { font-family: "RIIZE Display", system-ui, sans-serif; font
 #closePoster { padding:8px 18px; cursor:pointer; }
 
 /* Printed sleeve and album-specific result inks */
-body { background:#f4f2ec; color:#202825; }
+body { background:linear-gradient(160deg,#ff963f 0%,#ffb669 52%,#ffdcab 100%) fixed; color:#341b14; }
 .hero { text-align:left; border-top:3px solid #202825; padding-top:12px; }
-.eyebrow { display:flex; justify-content:space-between; color:#28505b; font-size:16px; letter-spacing:.06em; }
+.eyebrow { display:flex; justify-content:space-between; color:#58290f; font-size:16px; letter-spacing:.06em; }
 h1 { font-size:clamp(56px,10vw,88px); line-height:.98; letter-spacing:-.075em; margin:18px 0; }
-.lead { color:#454c48; }
+.lead { color:#542d1d; }
 .stage { isolation:isolate; overflow:hidden; position:relative; border:2px solid #202825; border-radius:3px; background:#bcdadd; box-shadow:none; }
 .idle { width:100%; display:grid; place-items:center; padding:36px 12px; }
 .idle::before { content:""; position:absolute; inset:-28% -13%; z-index:-1; transform:rotate(-12deg); background:repeating-radial-gradient(ellipse at 70% 55%,transparent 0 18px,#10556e 19px 21px,transparent 22px 34px); }
@@ -248,7 +248,7 @@ h1 { font-size:clamp(56px,10vw,88px); line-height:.98; letter-spacing:-.075em; m
 .draw-controls { border-top:1px solid #202825; padding-top:14px; }
 #nickname { border:1px solid #92998e; border-radius:4px; background:#fffefa; color:#202825; }
 .btn, .btn.ghost, .btn.secondary, .btn.primary { border:1.5px solid #202825; border-radius:5px; box-shadow:none; }
-.btn.primary { color:#fff; background:#214e51; }
+.btn.primary { color:#fff7ef; background:#732b11; }
 .btn.secondary,.btn.ghost { color:#202825; background:#fffefa; }
 .actions .btn { min-height:52px; box-shadow:none; }
 .btn.is-active { outline-color:#326a69; }

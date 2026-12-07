@@ -1,5 +1,5 @@
-// RIIZE 전곡(리믹스·다른 언어 버전·반주 제외) 43곡.
-// lucky가 있는 19곡만 행운곡 뽑기에 나옴.
+// RIIZE 전곡(리믹스·다른 언어 버전·반주 제외) 38곡.
+// lucky가 있는 18곡만 행운곡 뽑기에 나옴.
 //   lyric: 멜론 곡 상세(lyricSource)에서 확인한 1~2줄 인용
 //   time: 그 구절이 처음 나오는 시점(초). LRCLIB 동기화 가사 기준, 여러 등록본이 1초 이내로 일치한 값
 // artwork: iTunes 앨범 아트워크
@@ -13,7 +13,9 @@ window.SONGS = [
     "year": 2023,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/94/f7/4a/94f74ac4-d84b-2ea5-e62c-81ac1f1d0050/888735944642.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["쇼타로"],
+      "parts": [
+        "쇼타로"
+      ],
       "partSource": "https://okjulia1.tistory.com/1523",
       "lyric": "우리들만의 색으로 물든 마음\n시작이라고 말하고 싶은 거야",
       "lyricKo": "",
@@ -28,9 +30,11 @@ window.SONGS = [
     "album": "Get A Guitar",
     "albumType": "싱글",
     "year": 2023,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/00/06/8a/00068a27-d5f9-f7a3-c593-d564a8c0e709/888735944703.jpg/600x600bb.jpg",
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/cf/bb/1c/cfbb1cef-2acf-cf07-2780-95d99e05ecd5/196871664202.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["소희"],
+      "parts": [
+        "소희"
+      ],
       "partSource": "https://karchives.com/riize-get-a-guitar-lyrics/",
       "lyric": "Rhythm 속에 그려보는 햇살\n가득 담은 꿈 In my heart",
       "lyricKo": "리듬 속에 그려 보는 햇살 / 내 마음에 가득 담은 꿈",
@@ -46,24 +50,6 @@ window.SONGS = [
     "albumType": "디지털 싱글",
     "year": 2023,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/96/e2/7f/96e27fed-4864-cfb9-65a4-4f91ba9f9a3c/888735945519.jpg/600x600bb.jpg"
-  },
-  {
-    "title": "HAPPY! HAPPY! HAPPY!",
-    "melonId": "36936791",
-    "spotifyId": "3NMclPHkPsrWaN8kiJOsJu",
-    "album": "씰룩 (SEALOOK) OST",
-    "albumType": "OST",
-    "year": 2023,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/36/99/45/369945c8-2e17-d8e2-5637-a7ebc33a1dd9/8804775324482.jpg/600x600bb.jpg"
-  },
-  {
-    "title": "Look at me SEALOOK",
-    "melonId": "36936792",
-    "spotifyId": "1gEUGSfE84nVO0welqLGTD",
-    "album": "씰룩 (SEALOOK) OST",
-    "albumType": "OST",
-    "year": 2023,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/36/99/45/369945c8-2e17-d8e2-5637-a7ebc33a1dd9/8804775324482.jpg/600x600bb.jpg"
   },
   {
     "title": "Love 119",
@@ -83,7 +69,10 @@ window.SONGS = [
     "year": 2024,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/dd/35/26dd3596-341b-c40c-8a3d-7a2ab9e166aa/888735947346.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["쇼타로","소희"],
+      "parts": [
+        "쇼타로",
+        "소희"
+      ],
       "partSource": "https://okjulia1.tistory.com/1812",
       "lyric": "한 걸음 걸음 나의 꿈에\nMovin’ on movin’ on",
       "lyricKo": "한 걸음 한 걸음 나의 꿈으로 / 계속 나아가",
@@ -118,7 +107,9 @@ window.SONGS = [
     "year": 2024,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/25/3d/5d/253d5dd8-95fe-4d8d-20bc-969854a3bc9b/888735948015.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["원빈"],
+      "parts": [
+        "원빈"
+      ],
       "partSource": "https://okjulia1.tistory.com/1864",
       "lyric": "때론 잠시 넘어져도\n나를 믿고 계속 달려 나가",
       "lyricKo": "",
@@ -144,27 +135,14 @@ window.SONGS = [
     "year": 2024,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/25/3d/5d/253d5dd8-95fe-4d8d-20bc-969854a3bc9b/888735948015.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["원빈"],
+      "parts": [
+        "원빈"
+      ],
       "partSource": "https://okjulia1.tistory.com/1866",
       "lyric": "네 행복도 나였음 좋겠어",
       "lyricKo": "",
       "time": 148,
       "lyricSource": "https://www.melon.com/song/detail.htm?songId=37463421"
-    }
-  },
-  {
-    "title": "Same Key",
-    "melonId": "37767096",
-    "spotifyId": "7tFO9G4t5Yhv9E5VT86l6g",
-    "album": "Same Key",
-    "albumType": "일본 디지털 싱글",
-    "year": 2024,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/42/29/7d/42297dd0-e0f2-7ee9-369f-87407388e3da/24UMGIM70956.rgb.jpg/600x600bb.jpg",
-    "lucky": {
-      "lyric": "何度でも絶対諦めない\n何度でも絶対君と出会う",
-      "lyricKo": "몇 번이라도 절대 포기하지 않아 / 몇 번이라도 꼭 너와 만나",
-      "time": 82,
-      "lyricSource": "https://www.melon.com/song/detail.htm?songId=37767096"
     }
   },
   {
@@ -218,7 +196,9 @@ window.SONGS = [
     "year": 2025,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/9a/57/5b9a5770-9af1-96e1-3bf5-ba01faf63e9c/888735952104.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["소희"],
+      "parts": [
+        "소희"
+      ],
       "partSource": "https://okjulia1.tistory.com/2454",
       "lyric": "꿈이란 여정에\n우린 아직 첫발을 뗀 Dreamer",
       "lyricKo": "",
@@ -235,7 +215,9 @@ window.SONGS = [
     "year": 2025,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/9a/57/5b9a5770-9af1-96e1-3bf5-ba01faf63e9c/888735952104.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["앤톤"],
+      "parts": [
+        "앤톤"
+      ],
       "partSource": "https://okjulia1.tistory.com/2455",
       "lyric": "포긴 안 해 절대\nRIIZE will continue to rise",
       "lyricKo": "라이즈는 계속 떠오를 거야",
@@ -252,7 +234,9 @@ window.SONGS = [
     "year": 2025,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/9a/57/5b9a5770-9af1-96e1-3bf5-ba01faf63e9c/888735952104.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["앤톤"],
+      "parts": [
+        "앤톤"
+      ],
       "partSource": "https://okjulia1.tistory.com/2456",
       "lyric": "작은 불씨는 타올라\n난 태양이 될 거야",
       "lyricKo": "",
@@ -269,7 +253,10 @@ window.SONGS = [
     "year": 2025,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/9a/57/5b9a5770-9af1-96e1-3bf5-ba01faf63e9c/888735952104.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["성찬","앤톤"],
+      "parts": [
+        "성찬",
+        "앤톤"
+      ],
       "partSource": "https://okjulia1.tistory.com/2447",
       "lyric": "빛나는 꿈에\n날개를 달아줘",
       "lyricKo": "",
@@ -286,7 +273,10 @@ window.SONGS = [
     "year": 2025,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/9a/57/5b9a5770-9af1-96e1-3bf5-ba01faf63e9c/888735952104.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["성찬","성찬·앤톤"],
+      "parts": [
+        "성찬",
+        "성찬·앤톤"
+      ],
       "partSource": "https://okjulia1.tistory.com/2457",
       "lyric": "더 틀려도 좋아\n넘어지면 또 일어서면 돼",
       "lyricKo": "",
@@ -321,9 +311,18 @@ window.SONGS = [
     "year": 2025,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/9a/57/5b9a5770-9af1-96e1-3bf5-ba01faf63e9c/888735952104.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["원빈"],
+      "parts": [
+        "원빈"
+      ],
       "partSource": "https://okjulia1.tistory.com/m/2459",
-      "repeats": [{"time": 140, "parts": ["앤톤"]}],
+      "repeats": [
+        {
+          "time": 140,
+          "parts": [
+            "앤톤"
+          ]
+        }
+      ],
       "lyric": "모든 하루의 끝에서 널\n꼭 안아 줄게",
       "lyricKo": "",
       "time": 88,
@@ -348,7 +347,9 @@ window.SONGS = [
     "year": 2025,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/9a/57/5b9a5770-9af1-96e1-3bf5-ba01faf63e9c/888735952104.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["은석"],
+      "parts": [
+        "은석"
+      ],
       "partSource": "https://okjulia1.tistory.com/2461",
       "lyric": "꿈꿔온 미래를 향해서 이젠\n달려 나갈 거야",
       "lyricKo": "",
@@ -414,24 +415,6 @@ window.SONGS = [
     }
   },
   {
-    "title": "Behind The Shine",
-    "melonId": "602003715",
-    "spotifyId": "2Q4aqRXHjfMpiAjGI8kq30",
-    "album": "Perfect Crown OST Part 4",
-    "albumType": "OST",
-    "year": 2026,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/26/05/72260543-722a-2992-9af8-694b0de15d3b/cover_KM0024497_1.jpg/600x600bb.jpg"
-  },
-  {
-    "title": "KILL SHOT",
-    "melonId": "602887989",
-    "spotifyId": "1SsPQNFtjDze9XrLEoDkKF",
-    "album": "KILL SHOT",
-    "albumType": "일본 디지털 싱글",
-    "year": 2026,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2f/22/86/2f22865f-84f9-a2a5-1f47-f635964285fc/26UMGIM35620.rgb.jpg/600x600bb.jpg"
-  },
-  {
     "title": "SOAR",
     "melonId": "602248117",
     "spotifyId": "1fgjvMrQqq1FwhFapIXC2O",
@@ -440,7 +423,9 @@ window.SONGS = [
     "year": 2026,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/aa/d2/56aad2f8-57d7-ce76-a6ed-447c0d49c7f9/888735955167.jpg/600x600bb.jpg",
     "lucky": {
-      "parts": ["쇼타로"],
+      "parts": [
+        "쇼타로"
+      ],
       "partSource": "https://okjulia1.tistory.com/3198",
       "lyric": "붉어진 Sunrise\n계속해 Keep your head high",
       "lyricKo": "붉게 물든 해돋이 / 계속해, 고개를 높이 들어",
