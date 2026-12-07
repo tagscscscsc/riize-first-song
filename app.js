@@ -89,6 +89,9 @@
   }
 
   function render(song, mode, coverOk) {
+    const [, paper, ink] = posterEditions[song.album] || posterEditions.Memories;
+    els.card.style.setProperty("--album-paper", paper);
+    els.card.style.setProperty("--album-ink", ink);
     if (coverOk) {
       els.cover.src = song.artwork;
       els.cover.alt = `${song.album} 앨범 표지`;
