@@ -8,7 +8,7 @@
   <meta name="description" content="RIIZE 노래 중 새해 첫 곡으로 듣기 좋은 희망찬 곡과 행운의 가사를 랜덤으로 뽑아드려요.">
   <meta name="twitter:card" content="summary">
   <meta property="og:title" content="라이즈 새해 첫 곡 뽑기">
-  <meta property="og:description" content="최애 멤버를 고르고 나의 새해 첫 곡과 행운의 가사를 뽑아보세요.">
+  <meta property="og:description" content="나의 새해 첫 곡과 행운의 가사를 뽑아보세요.">
   <meta name="theme-color" content="#f4f2ec">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
   <link rel="preload" href="fonts/NimbusSans-BoldItalic.otf" as="font" type="font/otf" crossorigin>
@@ -46,8 +46,6 @@
     <div class="draw-controls" id="drawControls">
       <label for="nickname">닉네임 (선택)</label>
       <input id="nickname" maxlength="24" autocomplete="off" placeholder="닉네임 입력">
-      <label for="favorite">행운곡 최애 파트</label>
-      <select id="favorite"><option value="">전체 멤버</option></select>
     <div class="actions">
       <button id="drawLucky" class="btn primary" type="button">행운곡 뽑기</button>
       <button id="drawAll" class="btn secondary" type="button">랜덤 뽑기</button>
@@ -81,6 +79,6 @@
   </main>
 
   <script src="songs.js"></script>
-  <script src="card.js?v=album-reel"></script><script src="vendor/html2canvas.min.js"></script><script src="app.js?v=album-reel"></script><script src="maker.js"></script>
+  <script src="card.js?v=album-reel"></script><script src="vendor/html2canvas.min.js"></script><script src="app.js?v=all-lucky"></script><script src="maker.js"></script>
 </body>
 </html>
