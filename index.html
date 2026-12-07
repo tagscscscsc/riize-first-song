@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>라이즈 새해 첫 곡 뽑기</title>
+  <meta name="description" content="RIIZE 노래 중 새해 첫 곡으로 듣기 좋은 희망찬 곡과 행운의 가사를 랜덤으로 뽑아드려요.">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:title" content="라이즈 새해 첫 곡 뽑기">
+  <meta property="og:description" content="최애 멤버를 고르고 나의 새해 첫 곡과 행운의 가사를 뽑아보세요.">
+  <meta name="theme-color" content="#fff7f0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
+  <link rel="preload" href="fonts/NimbusSans-BoldItalic.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">RIIZE · NEW YEAR <span id="year"></span></p>
+      <h1>새해 첫 곡,<br>라이즈가 골라줄게</h1>
+      <p class="lead">희망찬 가사와 함께하고 싶다면 행운곡을,<br>뜻밖의 노래를 만나고 싶다면 전곡을 뽑아보세요.</p>
+    </header>
+
+    <section class="stage" aria-live="polite">
+      <div id="idle" class="idle">
+        <div class="sleeve" aria-hidden="true"><div class="vinyl"></div><div class="jacket"><b>RIIZE</b><i>First Song</i></div></div>
+        <p>올해의 첫 곡이 기다리고 있어요</p>
+      </div>
+
+      <div id="shuffle" class="shuffle" hidden>
+        <div class="disc" aria-hidden="true"></div>
+        <p aria-hidden="true" id="shuffleTitle" class="shuffle-title"></p>
+      </div>
+
+      <article id="card" class="card" hidden>
+        <div class="cover-wrap">
+          <img id="cover" class="cover" alt="" width="600" height="600">
+          <div id="coverFallback" class="cover-fallback" hidden></div>
+        </div>
+        <div class="card-body">
+          <p id="badge" class="badge"></p>
+          <h2 id="title" class="title"></h2>
+          <p id="meta" class="meta"></p>
+
+          <blockquote id="lyricBox" class="lyric">
+            <p id="lyricTime" class="lyric-time"></p>
+            <p id="partInfo" class="meta"></p>
+            <p id="lyric" class="lyric-text"></p>
+            <p id="lyricKo" class="lyric-ko"></p>
+          </blockquote>
+
+
+          <div class="listen" id="listen"></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="draw-controls">
+      <label for="nickname">닉네임 (선택)</label>
+      <input id="nickname" maxlength="24" autocomplete="off" placeholder="닉네임 입력">
+      <label for="favorite">행운곡 최애 파트</label>
+      <select id="favorite"><option value="">전체 멤버</option></select>
+    <div class="actions">
+      <button id="drawLucky" class="btn primary" type="button">🍀 행운곡 뽑기<small id="luckyCount"></small></button>
+      <button id="drawAll" class="btn secondary" type="button">🎵 전곡 뽑기<small id="allCount"></small></button>
+    </div>
+    </div>
+    <div class="result-actions" id="resultActions" hidden>
+      <button id="save" class="btn ghost" type="button">카드 이미지 저장</button>
+      <a id="shareX" class="btn ghost" rel="noreferrer">X에 공유하기</a>
+      <button id="share" class="btn ghost" type="button" >내 첫 곡 공유하기</button>
+    </div>
+    <p id="toast" class="toast" role="status" hidden></p>
+
+    <details id="maker">
+      <summary>직접 카드 만들기</summary>
+      <label>곡 선택 <select id="makerSong"></select></label>
+      <label>커버 이미지 <input id="photo" type="file" accept="image/*"></label>
+      <button type="button" id="resetCover" hidden>앨범 커버로 돌아가기</button>
+      <fieldset><legend>카드에 넣을 가사 (최대 2줄)</legend>
+        <p id="lyricsStatus" role="status"></p><div id="choices"></div>
+        <label>가사 직접 추가 <input id="extraLine" maxlength="150"></label>
+        <button type="button" id="addLine">한 줄 추가</button>
+      </fieldset>
+      <canvas id="preview" aria-label="내가 만든 카드 미리보기"></canvas>
+      <p id="coverStatus" role="status"></p>
+      <button type="button" class="btn primary" id="exportCard">PNG로 저장</button>
+    </details>
+    <footer class="foot">
+      <p>팬이 만든 비공식 사이트예요. 가사·앨범 이미지의 권리는 각 권리자에게 있으며, 가사는 일부 구절만 인용했어요.</p>
+      <p>가사 위치(분·초)는 LRCLIB 동기화 가사 기준이라 음원 사이트마다 1~2초 다를 수 있어요.</p>
+      <p>앨범 표지: Apple iTunes</p>
+    </footer>
+  </main>
+
+  <script src="songs.js"></script>
+  <script src="card.js"></script><script src="app.js"></script><script src="maker.js"></script>
+</body>
+</html>
