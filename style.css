@@ -310,3 +310,8 @@ h1,.lead { word-break:keep-all; }
 @media (max-width:799px) {
   #pageHeading { font-size:clamp(20px, 7.4vw, 38px); line-height:1.18; letter-spacing:-.045em; }
 }
+.cover-reel { position:relative; width:100%; min-width:0; overflow:hidden; padding:24px 0; }
+#reelTrack { position:relative; left:50%; width:max-content; display:flex; align-items:center; gap:12px; transform:translateX(calc(-1.5 * var(--tile) - 12px)); }
+.cover-reel { --tile:clamp(118px,32vw,172px); }
+#reelTrack img { flex:none; width:var(--tile); height:var(--tile); border-radius:12px; object-fit:cover; background:#e7e9df; box-shadow:0 3px 8px #0002; }
+.stage:has(.cover-reel:not([hidden])) { background:#eef2e8; }

@@ -2,23 +2,23 @@
 const posterEditions = {
   "Memories": ["sleeve", "#2887f2", "#041e3d", "#d3eefe"],
   "Get A Guitar": ["burst", "#d3d0d0", "#10556e", "#10556e"],
-  "Talk Saxy": ["ribbon", "#040506", "#ffc3ad", "#cec8cd"],
+  "Talk Saxy": ["ribbon", "#ffddd1", "#582e36", "#bc878d"],
   "씰룩 (SEALOOK) OST": ["fade", "#029beb", "#082c41", "#d1c8b5"],
   "Love 119": ["sleeve", "#d3cbd0", "#693753", "#b1b2c6"],
   "Impossible": ["ribbon", "#0bd7fd", "#3a295c", "#fbb28b"],
   "RIIZING": ["fade", "#d0b4cf", "#342e66", "#5393e8"],
   "Same Key": ["orbit", "#f6f5f5", "#604262", "#312f2f"],
   "Lucky": ["burst", "#f6138a", "#2a0929", "#8de9ba"],
-  "RIIZING : Epilogue": ["sleeve", "#514d30", "#fff0ba", "#f3f2f1"],
+  "RIIZING : Epilogue": ["sleeve", "#f5edbe", "#51472b", "#bdab70"],
   "Hug": ["orbit", "#fd88ab", "#672343", "#fffefe"],
-  "ODYSSEY": ["orbit", "#0b0a0c", "#add9ff", "#014779"],
-  "Fame": ["fade", "#515151", "#fff0b3", "#afafaf"],
-  "All of You": ["sleeve", "#90948d", "#202c24", "#f7f7ef"],
-  "Perfect Crown OST Part 4": ["orbit", "#13141b", "#e6d0ff", "#6d706e"],
+  "ODYSSEY": ["orbit", "#d8edff", "#173e61", "#659fce"],
+  "Fame": ["fade", "#fff1c4", "#55411c", "#ac895a"],
+  "All of You": ["sleeve", "#dce3d6", "#26332a", "#8da189"],
+  "Perfect Crown OST Part 4": ["orbit", "#ece3fb", "#49325f", "#ab96b8"],
   "KILL SHOT": ["burst", "#f9e6cf", "#7f3130", "#191412"],
-  "Ⅱ": ["fade", "#1b5285", "#ddf7ff", "#cce6fc"],
+  "Ⅱ": ["fade", "#cfeeff", "#214e77", "#7ab6dc"],
   "Sunburst": ["ribbon", "#fcf28d", "#782851", "#ac3168"],
-  "Insomnia": ["ribbon", "#1a314d", "#bedffc", "#4d88af"]
+  "Insomnia": ["ribbon", "#dce8f7", "#283d61", "#88a5c7"]
 };
 
 function showPoster(canvas) {

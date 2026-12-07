@@ -9,13 +9,13 @@
 
   const $ = (id) => document.getElementById(id);
   const els = {
-    year: $("year"), idle: $("idle"), shuffle: $("shuffle"), shuffleTitle: $("shuffleTitle"),
+    year: $("year"), idle: $("idle"),
     card: $("card"), cover: $("cover"), coverFallback: $("coverFallback"), heading: $("pageHeading"),
     title: $("title"), meta: $("meta"), lyricBox: $("lyricBox"),
     lyric: $("lyric"),
     drawLucky: $("drawLucky"), drawAll: $("drawAll"), toast: $("toast"),
   };
-  const initialHeading = els.heading.textContent;
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // 12월이면 다가오는 새해를, 1~11월이면 올해를 표시
@@ -65,19 +65,37 @@
     });
   }
 
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-  async function runShuffle(pool, durationMs) {
-    els.idle.hidden = true;
+  const albums = [...new Map(ALL.map(song => [song.album, song])).values()];
+  const track = $("reelTrack");
+  function fillReel(items) {
+    track.replaceChildren(...items.map(song => {
+      const img = new Image();
+      img.alt = "";
+      img.src = song.artwork.replace("600x600bb", "240x240bb");
+      return img;
+    }));
+  }
+  fillReel(albums);
+  async function runShuffle(winner) {
     els.card.hidden = true;
-    els.shuffle.hidden = false;
-    const end = performance.now() + durationMs;
-    let delay = 60;
-    while (performance.now() < end) {
-      els.shuffleTitle.textContent = pool[Math.floor(Math.random() * pool.length)].title;
-      await wait(delay);
-      delay = Math.min(delay * 1.12, 220);
+    els.idle.hidden = false;
+    const items = albums.filter(album => album.album !== winner.album);
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
     }
+    items.push(winner);
+    fillReel(items);
+    const step = track.children[0].offsetWidth + parseFloat(getComputedStyle(track).gap);
+    const center = -track.children[0].offsetWidth / 2;
+    const animation = track.animate([
+      { transform: "translateX(" + center + "px)" },
+      { transform: "translateX(" + (center - step * (items.length - 1)) + "px)" }
+    ], { duration: 1750, easing: "cubic-bezier(.16,.65,.22,1)", fill: "forwards" });
+    await animation.finished;
+    // Keep the winning cover centered while the full-resolution image loads.
+    track.style.transform = animation.effect.getKeyframes()[1].transform;
+    animation.cancel();
   }
 
   function listenLinks(song) {
@@ -134,7 +152,7 @@
     );
 
     els.idle.hidden = true;
-    els.shuffle.hidden = true;
+
     els.card.hidden = false;
     // 애니메이션 재시작
     els.card.style.animation = "none";
@@ -185,7 +203,7 @@
     current = section && section !== song.lucky ? { ...song, lucky: { ...song.lucky, ...section } } : song;
     currentMode = mode;
     const [, coverOk] = await Promise.all([
-      reduceMotion ? Promise.resolve() : runShuffle(pool, 1500),
+      reduceMotion ? Promise.resolve() : runShuffle(song),
       preload(song.artwork),
     ]);
     render(current, mode, coverOk);
@@ -222,6 +240,9 @@
             if (!child.matches(".hero, .stage")) child.remove();
           }
           copy.querySelector(".listen").remove();
+          for (const panel of copy.querySelectorAll(".stage, .card")) {
+            Object.assign(panel.style, { border: "none", boxShadow: "none", background: "transparent", borderRadius: "0" });
+          }
           copy.querySelector(".card").style.animation = "none";
           copy.style.paddingTop = "20px";
           copy.style.paddingBottom = "24px";
@@ -240,24 +261,7 @@
       button.disabled = false;
     }
   }
-  $("redraw").onclick = () => {
-    current = null;
-    currentMode = null;
-    document.body.classList.remove("has-result");
-    els.heading.textContent = initialHeading;
-    for (const key of ["paper", "ink", "accent"]) document.body.style.removeProperty("--album-" + key);
-    document.querySelector('meta[name="theme-color"]').content = "#f4f2ec";
-    els.card.hidden = true;
-    els.idle.hidden = false;
-    $("resultActions").hidden = true;
-    $("drawControls").hidden = false;
-    $("maker").open = false;
-    els.toast.hidden = true;
-    els.drawLucky.classList.remove("is-active");
-    els.drawAll.classList.remove("is-active");
-    els.drawLucky.focus({preventScroll:true});
-    window.scrollTo(0, 0);
-  };
+  $("redraw").onclick = () => { if (currentMode) draw(currentMode); };
   $("save").addEventListener("click", saveCard);
 
   function shareContent() {
