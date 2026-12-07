@@ -26,6 +26,10 @@ window.SONGS = [
       {
         "lyric": "다시 또 추억을 만들자",
         "lyricSource": "https://www.melon.com/song/detail.htm?songId=36717265"
+      },
+      {
+        "lyric": "난 놓치고 싶지 않아\n반짝이는 우리인 거야",
+        "lyricSource": "https://www.melon.com/song/detail.htm?songId=36717265"
       }
     ]
   },
@@ -115,11 +119,7 @@ window.SONGS = [
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/25/3d/5d/253d5dd8-95fe-4d8d-20bc-969854a3bc9b/888735948015.jpg/600x600bb.jpg",
     "luckyVerses": [
       {
-        "lyric": "닳아버린 운동화 다시 Lace up",
-        "lyricSource": "https://www.melon.com/song/detail.htm?songId=37378932"
-      },
-      {
-        "lyric": "거침없이 한 걸음 더",
+        "lyric": "We gonna fly high high\n자유롭게 더",
         "lyricSource": "https://www.melon.com/song/detail.htm?songId=37378932"
       }
     ]
@@ -302,6 +302,10 @@ window.SONGS = [
         "lyric": "작은 불씨는 타올라\n난 태양이 될 거야",
         "lyricKo": "",
         "time": 154,
+        "lyricSource": "https://www.melon.com/song/detail.htm?songId=38891297"
+      },
+      {
+        "lyric": "Rise like the sun\n오늘의 날 믿어",
         "lyricSource": "https://www.melon.com/song/detail.htm?songId=38891297"
       }
     ]
