@@ -202,28 +202,41 @@
   }
 
   async function saveCard() {
-    await document.fonts.ready;
     if (!current || busy) return;
-    const canvas = document.createElement("canvas");
-    canvas.width = 1000;
     const song = current;
-    const cover = new Image();
-    cover.crossOrigin = "anonymous";
-    cover.src = song.artwork;
+    const button = $("save");
+    button.disabled = true;
     try {
-      await cover.decode();
+      await document.fonts.ready;
+      const wrap = document.querySelector(".wrap");
+      const canvas = await html2canvas(wrap, {
+        backgroundColor: getComputedStyle(document.body).backgroundColor,
+        scale: Math.max(2, 1080 / wrap.clientWidth),
+        useCORS: true,
+        logging: false,
+        onclone(doc, copy) {
+          for (const child of [...copy.children]) {
+            if (!child.matches(".hero, .stage")) child.remove();
+          }
+          copy.querySelector(".listen").remove();
+          copy.querySelector(".card").style.animation = "none";
+          copy.style.paddingTop = "20px";
+          copy.style.paddingBottom = "24px";
+          copy.style.minHeight = "0";
+          copy.style.height = "auto";
+          if (doc.defaultView.innerWidth >= 800) {
+            copy.style.gridTemplateRows = "auto";
+            copy.querySelector(".stage").style.gridArea = "1 / 2";
+          }
+        }
+      });
+      if (current === song && !busy) showPoster(canvas);
     } catch {
-      toast("앨범 표지를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
-      return;
+      toast("이미지를 만들지 못했어요. 다시 시도해 주세요.");
+    } finally {
+      button.disabled = false;
     }
-    if (song !== current || busy) return;
-    const lucky = currentMode === "lucky" ? song.lucky : null;
-    const lyrics = lucky ? lucky.lyric.split("\n").slice(0, 2) : [];
-    drawSongCard(canvas, song, cover, lyrics);
-    showPoster(canvas);
   }
-
-
   $("redraw").onclick = () => {
     current = null;
     currentMode = null;
