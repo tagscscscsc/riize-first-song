@@ -1,15 +1,45 @@
 (() => {
   const el = id => document.getElementById(id);
   const songs = window.SONGS;
-  const picker = el("makerSong");
+
   const canvas = el("preview");
   const selected = new Set();
   let song, cover, coverVersion = 0, lyricsRequest;
-  songs.forEach((item, index) => picker.add(new Option(item.title, index)));
+  const albums = [...new Set(songs.map(item => item.album))].reverse();
+  const albumButtons = new Map();
+  function selectAlbum(album) {
+    for (const [name, button] of albumButtons) button.setAttribute("aria-pressed", name === album);
+    albumButtons.get(album).scrollIntoView({block:"nearest", inline:"nearest"});
+    el("albumName").textContent = album;
+    const tracks = songs.filter(item => item.album === album);
+    el("tracks").replaceChildren(...tracks.map((item, index) => {
+      const button = document.createElement("button");
+      button.textContent = (index + 1) + "　" + item.title;
+      button.onclick = () => {
+        for (const row of el("tracks").children) row.setAttribute("aria-pressed", row === button);
+        changeSong(item);
+      };
+      return button;
+    }));
+    el("tracks").firstElementChild.click();
+  }
+  for (const album of albums) {
+    const item = songs.find(track => track.album === album);
+    const button = document.createElement("button");
+    const image = new Image();
+    image.src = item.artwork;
+    image.alt = album;
+    image.loading = "lazy";
+    button.title = album;
+    button.append(image);
+    button.onclick = () => selectAlbum(album);
+    albumButtons.set(album, button);
+    el("albums").append(button);
+  }
 
   function draw() {
     if (!song) return;
-    drawSongCard(canvas, song, cover, posterLines(song, selected));
+    drawSongCard(canvas, song, cover, [...selected]);
   }
 
   document.fonts.ready.then(draw);
@@ -42,35 +72,33 @@
   const choices = new Map();
   function refresh() {
     for (const [line, box] of choices) {
-      box.checked = selected.has(line);
-      box.disabled = !box.checked && posterLines(song, [...selected, line]).length > 2;
+      box.setAttribute("aria-pressed", selected.has(line));
+      box.disabled = !selected.has(line) && selected.size >= 2;
     }
-    el("addLine").disabled = posterLines(song, selected).length >= 2;
     draw();
   }
   function offer(line) {
     if (!line || choices.has(line)) return;
-    const box = document.createElement("input");
-    box.type = "checkbox";
+    const box = document.createElement("button");
+    box.type = "button";
+    box.textContent = line;
     choices.set(line, box);
-    const label = document.createElement("label");
-    label.append(box, " " + line);
-    el("choices").append(label);
-    box.onchange = () => {
-      if (box.checked && posterLines(song, [...selected, line]).length <= 2) selected.add(line);
-      else selected.delete(line);
+    el("choices").append(box);
+    box.onclick = () => {
+      if (selected.has(line)) selected.delete(line);
+      else if (selected.size < 2) selected.add(line);
       refresh();
     };
   }
-  async function changeSong() {
+  async function changeSong(item) {
     lyricsRequest?.abort();
     lyricsRequest = new AbortController();
     const signal = lyricsRequest.signal;
-    song = songs[picker.value];
+    song = item;
     selected.clear();
     choices.clear();
     el("choices").replaceChildren();
-    el("photo").value = el("extraLine").value = "";
+    el("photo").value = "";
     loadCover();
     song.lucky?.lyric.split("\n").forEach(offer);
     refresh();
@@ -88,29 +116,19 @@
       el("lyricsStatus").textContent = "원하는 줄을 순서대로 선택하세요. 가사 제공 LRCLIB";
       refresh();
     } catch {
-      if (!signal.aborted) el("lyricsStatus").textContent = "전체 가사를 불러오지 못했어요. 원하는 구절을 직접 추가할 수 있어요.";
+      if (!signal.aborted) el("lyricsStatus").textContent = "전체 가사를 불러오지 못했어요. 가사 없이도 카드를 만들 수 있어요.";
     }
   }
-  el("maker").ontoggle = () => { if (el("maker").open && !song) changeSong(); };
-  picker.onchange = changeSong;
+  el("maker").ontoggle = () => { if (el("maker").open && !song) selectAlbum(albums[0]); };
+
   el("nickname").addEventListener("input", draw);
   el("photo").onchange = () => loadCover(el("photo").files[0]);
   el("resetCover").onclick = () => { el("photo").value = ""; loadCover(); };
-  el("addLine").onclick = () => {
-    const line = el("extraLine").value.trim();
-    if (!line || posterLines(song, [...selected, line]).length > 2) return;
-    offer(line);
-    selected.add(line);
-    el("extraLine").value = "";
-    refresh();
-  };
+
   el("exportCard").onclick = async () => {
     await document.fonts.ready;
     if (!cover) return;
     draw();
-    const link = document.createElement("a");
-    link.download = "RIIZE-" + song.title + ".png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+    showPoster(canvas);
   };
 })();
