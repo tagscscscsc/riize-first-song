@@ -200,7 +200,6 @@ h1 { margin: 0; font-size: clamp(28px, 7.5vw, 40px); line-height: 1.2; letter-sp
 }
 
 .draw-controls label { font-size: 14px; font-weight: 700; }
-#favorite { font: inherit; padding: 8px; border: 1px solid #cbbbab; border-radius: 8px; margin: 0 0 12px 8px; }
 #partInfo { margin: 2px 0 10px; }
 #partInfo a { color: inherit; }
 
@@ -247,7 +246,7 @@ h1 { font-size:clamp(56px,10vw,88px); line-height:.98; letter-spacing:-.075em; m
 .jacket { background:#ffbc72; background-image:repeating-radial-gradient(ellipse at 125% 130%,transparent 0 12px,#ea6333 13px 17px,transparent 18px 23px); color:#321b26; box-shadow:3px 5px 0 #202825; border:2px solid #202825; }
 .jacket b { font-size:49px; }
 .draw-controls { border-top:1px solid #202825; padding-top:14px; }
-#nickname,#favorite { border:1px solid #92998e; border-radius:4px; background:#fffefa; color:#202825; }
+#nickname { border:1px solid #92998e; border-radius:4px; background:#fffefa; color:#202825; }
 .btn, .btn.ghost, .btn.secondary, .btn.primary { border:1.5px solid #202825; border-radius:5px; box-shadow:none; }
 .btn.primary { color:#fff; background:#214e51; }
 .btn.secondary,.btn.ghost { color:#202825; background:#fffefa; }

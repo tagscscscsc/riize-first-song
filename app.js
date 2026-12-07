@@ -23,23 +23,6 @@
   const newYear = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
   els.year.textContent = newYear;
 
-  const favorite = $("favorite");
-  const luckySongs = MODES.lucky.pool;
-  function memberSection(lucky, member) {
-    return [lucky, ...(lucky.repeats || [])].find(section =>
-      section.parts?.some(part => part.split("·").includes(member))
-    );
-  }
-  function favoritePool() {
-    return favorite.value ? luckySongs.filter(song =>
-      memberSection(song.lucky, favorite.value)
-    ) : luckySongs;
-  }
-  for (const member of ["쇼타로", "은석", "성찬", "원빈", "소희", "앤톤"]) {
-    favorite.add(new Option(member, member));
-  }
-
-
   let current = null;
   let currentMode = null;
   let last = null;
@@ -187,20 +170,18 @@
   function setBusy(on) {
     busy = on;
     $("resultActions").hidden = on;
-    favorite.disabled = on;
     els.drawLucky.disabled = on;
     els.drawAll.disabled = on;
   }
 
   async function draw(mode) {
     if (busy) return;
-    const pool = mode === "lucky" ? favoritePool() : MODES[mode].pool;
+    const pool = MODES[mode].pool;
     if (!pool.length) return toast("곡 데이터를 불러오지 못했어요");
     setBusy(true);
     const song = pick(pool);
     last = song;
-    const section = mode === "lucky" && favorite.value ? memberSection(song.lucky, favorite.value) : null;
-    current = section && section !== song.lucky ? { ...song, lucky: { ...song.lucky, ...section } } : song;
+    current = song;
     currentMode = mode;
     const [, coverOk] = await Promise.all([
       reduceMotion ? Promise.resolve() : runShuffle(song),
