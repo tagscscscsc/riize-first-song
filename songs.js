@@ -154,9 +154,7 @@ window.SONGS = [
     "year": 2024,
     "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/46/ef/23/46ef236b-ba18-abfb-ca74-0240fc1a7b4c/24UMGIM74481.rgb.jpg/600x600bb.jpg",
     "lucky": {
-      "lyric": "Three 次はどんなLuckyをCatch it?\n奇跡は僕次第",
-      "lyricKo": "셋, 다음엔 어떤 행운을 잡을까? / 기적은 나 하기에 달렸어",
-      "time": 120,
+      "lyric": "So lucky lucky\nYeah lucky lucky you",
       "lyricSource": "https://www.melon.com/song/detail.htm?songId=37824953"
     }
   },
