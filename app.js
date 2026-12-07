@@ -168,6 +168,7 @@
 
   function setBusy(on) {
     busy = on;
+    $("homeButton").disabled = on;
     $("resultActions").hidden = on;
     els.drawLucky.disabled = on;
     els.drawAll.disabled = on;
@@ -206,7 +207,29 @@
   let resultImage = "";
   function saveCard() {
     if (!busy && resultImage) showPoster(resultImage);
-  }  $("redraw").onclick = () => { if (currentMode) draw(currentMode); };
+  }
+  $("redraw").onclick = () => { if (currentMode) draw(currentMode); };
+  const landingTitle = els.heading.textContent;
+  $("homeButton").onclick = () => {
+    current = currentMode = null;
+    resultImage = "";
+    document.body.classList.remove("has-result");
+    for (const key of ["paper", "ink", "accent"]) document.body.style.removeProperty("--album-" + key);
+    document.querySelector('meta[name="theme-color"]').content = "#f4f2ec";
+    els.heading.textContent = landingTitle;
+    els.card.hidden = true;
+    els.idle.hidden = false;
+    $("clover").hidden = false;
+    $("shufflePreview").hidden = true;
+    $("resultActions").hidden = true;
+    $("drawControls").hidden = false;
+    $("maker").open = false;
+    els.toast.hidden = true;
+    els.drawLucky.classList.remove("is-active");
+    els.drawAll.classList.remove("is-active");
+    els.drawLucky.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  };
   $("save").addEventListener("click", saveCard);
 
   function shareContent() {

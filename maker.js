@@ -115,7 +115,7 @@
       const track = tracks.find(t => t.artistName.toLowerCase() === "riize" && names.includes(t.trackName.toLowerCase()) && t.plainLyrics);
       if (!track) throw Error();
       track.plainLyrics.split("\n").map(line => line.trim()).forEach(offer);
-      el("lyricsStatus").textContent = "원하는 줄을 순서대로 선택하세요. 가사 제공 LRCLIB";
+      el("lyricsStatus").textContent = "";
       refresh();
     } catch {
       if (!signal.aborted) el("lyricsStatus").textContent = "전체 가사를 불러오지 못했어요. 가사 없이도 카드를 만들 수 있어요.";
