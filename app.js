@@ -10,11 +10,12 @@
   const $ = (id) => document.getElementById(id);
   const els = {
     year: $("year"), idle: $("idle"), shuffle: $("shuffle"), shuffleTitle: $("shuffleTitle"),
-    card: $("card"), cover: $("cover"), coverFallback: $("coverFallback"), badge: $("badge"),
+    card: $("card"), cover: $("cover"), coverFallback: $("coverFallback"), heading: $("pageHeading"),
     title: $("title"), meta: $("meta"), lyricBox: $("lyricBox"),
     lyric: $("lyric"),
     drawLucky: $("drawLucky"), drawAll: $("drawAll"), toast: $("toast"),
   };
+  const initialHeading = els.heading.textContent;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // 12월이면 다가오는 새해를, 1~11월이면 올해를 표시
@@ -108,7 +109,7 @@
       els.coverFallback.textContent = song.album;
       els.coverFallback.hidden = false;
     }
-    els.badge.textContent = cardHeading();
+    els.heading.textContent = cardHeading();
     els.title.textContent = song.title;
     els.meta.textContent = [song.album, song.albumType, song.year].filter(Boolean).join(" · ");
 
@@ -197,7 +198,7 @@
 
   function cardHeading() {
     const nickname = $("nickname").value.trim();
-    return (nickname ? nickname + "님의" : "나의") + " 새해 첫 곡";
+    return (nickname ? nickname + "의" : "나의") + " 새해 첫 곡";
   }
 
   async function saveCard() {
@@ -222,11 +223,12 @@
     showPoster(canvas);
   }
 
-  $("nickname").addEventListener("input", () => { els.badge.textContent = cardHeading(); if (current) updateXLink(); });
+
   $("redraw").onclick = () => {
     current = null;
     currentMode = null;
     document.body.classList.remove("has-result");
+    els.heading.textContent = initialHeading;
     for (const key of ["paper", "ink", "accent"]) document.body.style.removeProperty("--album-" + key);
     document.querySelector('meta[name="theme-color"]').content = "#f4f2ec";
     els.card.hidden = true;

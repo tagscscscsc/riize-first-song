@@ -12,13 +12,13 @@
   <meta name="theme-color" content="#f4f2ec">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
   <link rel="preload" href="fonts/NimbusSans-BoldItalic.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=rounded-art-1">
+  <link rel="stylesheet" href="style.css?v=page-heading-1">
 </head>
 <body>
   <main class="wrap">
     <header class="hero">
       <p class="eyebrow">RIIZE · NEW YEAR <span id="year"></span></p>
-      <h1>라이즈 새해 첫 곡 뽑기</h1>
+      <h1 id="pageHeading">라이즈 새해 첫 곡 뽑기</h1>
       <p class="lead">행운곡은 새해 첫 곡이랑 어울리는 가사 중에서 뽑고, 랜덤은 진짜 랜덤입니다...</p>
     </header>
 
@@ -39,7 +39,7 @@
           <div id="coverFallback" class="cover-fallback" hidden></div>
         </div>
         <div class="card-body">
-          <p id="badge" class="badge"></p>
+
           <h2 id="title" class="title"></h2>
           <p id="meta" class="meta"></p>
 
@@ -89,6 +89,6 @@
   </main>
 
   <script src="songs.js"></script>
-  <script src="card.js"></script><script src="app.js"></script><script src="maker.js"></script>
+  <script src="card.js"></script><script src="app.js?v=page-heading-1"></script><script src="maker.js"></script>
 </body>
 </html>

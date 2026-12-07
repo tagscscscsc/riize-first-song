@@ -276,7 +276,7 @@ body.has-result {
   --accent: var(--album-accent);
   color:var(--album-ink); background:var(--album-paper);
 }
-.has-result .lead { color:var(--album-ink); }
+.has-result .lead { display:none; }
 .has-result .hero,.has-result .foot { border-color:var(--album-ink); }
 .has-result .eyebrow,.has-result .foot,.has-result .toast { color:var(--album-ink); }
 .has-result .stage { background:var(--album-paper); border-color:var(--album-ink); box-shadow:4px 4px var(--album-ink); }
@@ -305,3 +305,8 @@ h1,.lead { word-break:keep-all; }
 .has-result .stage { border-radius:var(--radius); }
 .has-result .listen a { color:var(--album-ink); background:var(--panel); border-radius:12px; }
 .has-result .listen a:hover,.has-result .listen a:focus-visible { color:var(--album-paper); background:var(--album-ink); }
+
+#pageHeading { overflow-wrap:anywhere; }
+@media (max-width:799px) {
+  #pageHeading { font-size:clamp(20px, 7.4vw, 38px); line-height:1.18; letter-spacing:-.045em; }
+}
