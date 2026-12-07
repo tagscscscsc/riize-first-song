@@ -4,6 +4,7 @@
 
   const canvas = el("preview");
   const selected = new Set();
+  let previewUrl = "";
   let song, cover, coverVersion = 0, lyricsRequest;
   const albums = [...new Set(songs.map(item => item.album))].reverse();
   const albumButtons = new Map();
@@ -40,6 +41,7 @@
   function draw() {
     if (!song) return;
     drawSongCard(canvas, song, cover, [...selected]);
+    previewUrl = cover ? canvas.toDataURL("image/png") : "";
   }
 
   document.fonts.ready.then(draw);
@@ -125,10 +127,5 @@
   el("photo").onchange = () => loadCover(el("photo").files[0]);
   el("resetCover").onclick = () => { el("photo").value = ""; loadCover(); };
 
-  el("exportCard").onclick = async () => {
-    await document.fonts.ready;
-    if (!cover) return;
-    draw();
-    showPoster(canvas);
-  };
+  el("exportCard").onclick = () => { if (previewUrl) showPoster(previewUrl); };
 })();

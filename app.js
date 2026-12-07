@@ -42,7 +42,8 @@
     return new Promise((resolve) => {
       if (!url) return resolve(false);
       const img = new Image();
-      img.onload = () => resolve(true);
+      img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
       img.onerror = () => resolve(false);
       img.src = url;
     });
@@ -89,7 +90,7 @@
   }
 
   function render(song, mode, coverOk) {
-    const [, paper, ink, accent] = posterEditions[song.album] || posterEditions.Memories;
+    const [paper, ink, accent] = posterEditions[song.album] || posterEditions.Memories;
     const body = document.body;
     body.style.setProperty("--album-paper", paper);
     body.style.setProperty("--album-ink", ink);
@@ -185,6 +186,10 @@
       reduceMotion ? Promise.resolve() : runShuffle(song),
       preload(song.artwork),
     ]);
+    await document.fonts.ready;
+    const poster = document.createElement("canvas");
+    drawSongCard(poster, song, coverOk, mode === "lucky" ? song.lucky.lyric.split("\n").slice(0,2) : []);
+    resultImage = poster.toDataURL("image/png");
     render(current, mode, coverOk);
     confetti();
     for (const m of Object.keys(MODES)) els[MODES[m].button].classList.toggle("is-active", m === mode);
@@ -198,73 +203,10 @@
     return (nickname ? nickname + "의" : "나의") + " 새해 첫 곡";
   }
 
-  async function saveCard() {
-    if (!current || busy) return;
-    const song = current;
-    const button = $("save");
-    button.disabled = true;
-    const dialog = $("posterDialog");
-    $("posterImage").hidden = true;
-    $("posterStatus").textContent = "포스터 이미지를 만드는 중이에요…";
-    dialog.showModal();
-    try {
-      await document.fonts.ready;
-      const wrap = document.querySelector(".wrap");
-      const canvas = await html2canvas(wrap, {
-        backgroundColor: getComputedStyle(document.body).backgroundColor,
-        scale: Math.max(2, 1080 / wrap.clientWidth),
-        useCORS: true,
-        logging: false,
-        imageTimeout: 7000,
-        ignoreElements: element => element.id === "posterDialog",
-        onclone(doc, copy) {
-          // Resolve modern color-mix tokens to the poster inks supported by the PNG renderer.
-          copy.style.setProperty("--card-line", "var(--album-ink)");
-          copy.style.setProperty("--panel", "var(--album-paper)");
-          for (const child of [...copy.children]) {
-            if (!child.matches(".hero, .stage")) child.remove();
-          }
-          copy.querySelector(".listen").remove();
-          for (const panel of copy.querySelectorAll(".stage, .card")) {
-            Object.assign(panel.style, { border: "none", boxShadow: "none", background: "transparent", borderRadius: "0" });
-          }
-          const card = copy.querySelector(".card");
-          card.style.animation = "none";
-          // Bake the shadow into a transparent underlay for renderers that omit CSS box-shadow.
-          const art = card.querySelector(".cover-wrap");
-          const shadow = doc.createElement("canvas");
-          const pad = 30;
-          shadow.width = art.offsetWidth + pad * 2;
-          shadow.height = art.offsetHeight + pad * 2;
-          const brush = shadow.getContext("2d");
-          brush.shadowColor = "rgba(20,25,24,.42)";
-          brush.shadowBlur = 18;
-          brush.shadowOffsetY = 9;
-          brush.fillStyle = getComputedStyle(document.body).backgroundColor;
-          brush.beginPath();
-          brush.roundRect(pad, pad, art.offsetWidth, art.offsetHeight, parseFloat(doc.defaultView.getComputedStyle(art).borderRadius));
-          brush.fill();
-          card.style.position = "relative";
-          Object.assign(shadow.style, {position:"absolute", left:(art.offsetLeft-pad)+"px", top:(art.offsetTop-pad)+"px"});
-          card.insertBefore(shadow, art);
-          copy.style.paddingTop = "20px";
-          copy.style.paddingBottom = "24px";
-          copy.style.minHeight = "0";
-          copy.style.height = "auto";
-          if (doc.defaultView.innerWidth >= 800) {
-            copy.style.gridTemplateRows = "auto";
-            copy.querySelector(".stage").style.gridArea = "1 / 2";
-          }
-        }
-      });
-      if (current === song && !busy && dialog.open) showPoster(canvas);
-    } catch {
-      if (dialog.open) $("posterStatus").textContent = "이미지를 만들지 못했어요. 창을 닫고 다시 시도해 주세요.";
-    } finally {
-      button.disabled = false;
-    }
-  }
-  $("redraw").onclick = () => { if (currentMode) draw(currentMode); };
+  let resultImage = "";
+  function saveCard() {
+    if (!busy && resultImage) showPoster(resultImage);
+  }  $("redraw").onclick = () => { if (currentMode) draw(currentMode); };
   $("save").addEventListener("click", saveCard);
 
   function shareContent() {
