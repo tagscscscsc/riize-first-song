@@ -324,11 +324,5 @@ h1,.lead { word-break:keep-all; }
 .has-result #homeButton, #maker[open] + #homeButton { display:flex; }
 .has-result #homeButton { background:var(--panel); color:var(--album-ink); border-color:var(--card-line); }
 
-#gallery { grid-column:1/-1; }
-#gallery summary { cursor:pointer; padding:12px 0; font-weight:700; }
-#releaseGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(115px,1fr)); gap:16px; }
-#releaseGrid figure { margin:0; }
-#releaseGrid img { width:100%; aspect-ratio:1; border-radius:8px; }
-#releaseGrid figcaption { font-size:13px; overflow-wrap:anywhere; }
 #releaseChoice { display:block; margin-top:12px; font-size:14px; }
 #releasePicker { max-width:100%; padding:8px; font:inherit; }

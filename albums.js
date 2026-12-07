@@ -277,15 +277,3 @@ function releaseSong(song, release) {
   const palette = window.SONGS.find(s => s.artwork === release.art)?.album || song.album;
   return {...song, album:release.label || release.name, artwork:release.art, albumType:"", year:release.date.slice(0,4), palette};
 }
-
-document.getElementById("releaseGrid").replaceChildren(...window.RELEASES.map(release => {
-  const figure = document.createElement("figure");
-  const image = new Image();
-  image.loading = "lazy";
-  image.src = release.art;
-  image.alt = release.label || release.name;
-  const caption = document.createElement("figcaption");
-  caption.textContent = image.alt;
-  figure.append(image, caption);
-  return figure;
-}));
