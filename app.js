@@ -12,8 +12,8 @@
     year: $("year"), idle: $("idle"), shuffle: $("shuffle"), shuffleTitle: $("shuffleTitle"),
     card: $("card"), cover: $("cover"), coverFallback: $("coverFallback"), badge: $("badge"),
     title: $("title"), meta: $("meta"), lyricBox: $("lyricBox"),
-    lyric: $("lyric"), listen: $("listen"),
-    drawLucky: $("drawLucky"), drawAll: $("drawAll"), share: $("share"), toast: $("toast"),
+    lyric: $("lyric"),
+    drawLucky: $("drawLucky"), drawAll: $("drawAll"), toast: $("toast"),
   };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -79,19 +79,16 @@
     }
   }
 
-  function listenLinks(song) {
-    const q = encodeURIComponent(`RIIZE ${song.title}`);
-    return [
-      ["멜론", `https://www.melon.com/song/detail.htm?songId=${song.melonId}`],
-      ["Spotify", `https://open.spotify.com/track/${song.spotifyId}`],
-      ["YouTube", `https://www.youtube.com/results?search_query=${q}`],
-    ];
-  }
-
   function render(song, mode, coverOk) {
-    const [, paper, ink] = posterEditions[song.album] || posterEditions.Memories;
-    els.card.style.setProperty("--album-paper", paper);
-    els.card.style.setProperty("--album-ink", ink);
+    const [, paper, ink, accent] = posterEditions[song.album] || posterEditions.Memories;
+    const body = document.body;
+    body.style.setProperty("--album-paper", paper);
+    body.style.setProperty("--album-ink", ink);
+    body.style.setProperty("--album-accent", accent);
+    body.classList.add("has-result");
+    document.querySelector('meta[name="theme-color"]').content = paper;
+    $("drawControls").hidden = true;
+    $("maker").open = false;
     if (coverOk) {
       els.cover.src = song.artwork;
       els.cover.alt = `${song.album} 앨범 표지`;
@@ -113,16 +110,7 @@
       els.lyric.textContent = lucky.lyric;
     }
 
-    els.listen.replaceChildren(
-      ...listenLinks(song).map(([label, href]) => {
-        const a = document.createElement("a");
-        a.href = href;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = `${label}에서 듣기`;
-        return a;
-      })
-    );
+
 
     els.idle.hidden = true;
     els.shuffle.hidden = true;
@@ -215,7 +203,23 @@
   }
 
   $("nickname").addEventListener("input", () => { els.badge.textContent = cardHeading(); if (current) updateXLink(); });
-  $("redraw").onclick = () => draw(currentMode);
+  $("redraw").onclick = () => {
+    current = null;
+    currentMode = null;
+    document.body.classList.remove("has-result");
+    for (const key of ["paper", "ink", "accent"]) document.body.style.removeProperty("--album-" + key);
+    document.querySelector('meta[name="theme-color"]').content = "#f4f2ec";
+    els.card.hidden = true;
+    els.idle.hidden = false;
+    $("resultActions").hidden = true;
+    $("drawControls").hidden = false;
+    $("maker").open = false;
+    els.toast.hidden = true;
+    els.drawLucky.classList.remove("is-active");
+    els.drawAll.classList.remove("is-active");
+    els.drawLucky.focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  };
   $("save").addEventListener("click", saveCard);
 
   function shareContent() {
@@ -234,23 +238,6 @@
     $("shareX").href = "https://twitter.com/intent/tweet?" + params;
   }
 
-  async function share() {
-    if (!current) return;
-    const { text, url } = shareContent();
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: "라이즈 새해 첫 곡 뽑기", text, url });
-        return;
-      }
-      await navigator.clipboard.writeText(url ? `${text}\n${url}` : text);
-      toast("복사했어요! 친구에게 붙여넣어 보세요");
-    } catch (e) {
-      if (e && e.name === "AbortError") return;
-      toast("공유하지 못했어요");
-    }
-  }
-
   els.drawLucky.addEventListener("click", () => draw("lucky"));
   els.drawAll.addEventListener("click", () => draw("all"));
-  els.share.addEventListener("click", share);
 })();

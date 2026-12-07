@@ -269,3 +269,24 @@ h1 { font-size:clamp(56px,10vw,88px); line-height:.98; letter-spacing:-.075em; m
   .sleeve { transform:scale(.94) rotate(-3deg); }
   .idle { padding:20px 8px; }
 }
+
+body.has-result {
+  --panel: color-mix(in srgb, var(--album-paper) 93%, var(--album-ink));
+  --card-line: color-mix(in srgb, var(--album-ink) 48%, var(--album-paper));
+  --accent: var(--album-accent);
+  color:var(--album-ink); background:var(--album-paper);
+}
+.has-result .lead { display:none; }
+.has-result .hero,.has-result .foot { border-color:var(--album-ink); }
+.has-result .eyebrow,.has-result .foot,.has-result .toast { color:var(--album-ink); }
+.has-result .stage { background:var(--album-paper); border-color:var(--album-ink); box-shadow:4px 4px var(--album-ink); }
+.has-result .card .lyric { border-left:4px solid var(--album-accent); }
+.has-result #maker,.has-result #posterDialog,.has-result .result-actions .btn,.has-result #maker button,.has-result #closePoster {
+  background:var(--panel); color:var(--album-ink); border-color:var(--card-line);
+}
+.has-result #save,.has-result #exportCard,.has-result #tracks button[aria-pressed=true],.has-result #choices button[aria-pressed=true] {
+  background:var(--album-ink); color:var(--album-paper);
+}
+.has-result #albums button[aria-pressed=true] { border-color:var(--album-ink); }
+.has-result .result-actions { align-self:start; }
+.has-result .card .cover-fallback { background:var(--panel); color:var(--album-ink); }
