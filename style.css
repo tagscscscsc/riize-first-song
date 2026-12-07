@@ -331,8 +331,6 @@ h1,.lead { word-break:keep-all; }
 .has-result #homeButton, #maker[open] + #homeButton { display:flex; }
 .has-result #homeButton { background:var(--panel); color:var(--album-ink); border-color:var(--card-line); }
 
-#releaseChoice { display:block; margin-top:12px; font-size:14px; }
-#releasePicker { max-width:100%; padding:8px; font:inherit; }
 
 body:not(.has-result) .foot { color:var(--draw-ink); border-color:var(--draw-line); }
 #nickname, #nickname::placeholder { color:var(--draw-ink); }
