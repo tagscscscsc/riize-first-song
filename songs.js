@@ -57,7 +57,13 @@ window.SONGS = [
     "album": "Talk Saxy",
     "albumType": "디지털 싱글",
     "year": 2023,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/96/e2/7f/96e27fed-4864-cfb9-65a4-4f91ba9f9a3c/888735945519.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/96/e2/7f/96e27fed-4864-cfb9-65a4-4f91ba9f9a3c/888735945519.jpg/600x600bb.jpg",
+    "luckyVerses": [
+      {
+        "lyric": "맘이 시킨 그대로 맡겨 보라고\n어디든 Ok",
+        "lyricSource": "https://www.melon.com/song/detail.htm?songId=36909298"
+      }
+    ]
   },
   {
     "title": "Love 119",
@@ -150,7 +156,13 @@ window.SONGS = [
     "album": "RIIZING",
     "albumType": "미니 1집",
     "year": 2024,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/25/3d/5d/253d5dd8-95fe-4d8d-20bc-969854a3bc9b/888735948015.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/25/3d/5d/253d5dd8-95fe-4d8d-20bc-969854a3bc9b/888735948015.jpg/600x600bb.jpg",
+    "luckyVerses": [
+      {
+        "lyric": "I’m giving my love to myself",
+        "lyricSource": "https://www.melon.com/song/detail.htm?songId=37463420"
+      }
+    ]
   },
   {
     "title": "One Kiss",
@@ -219,7 +231,13 @@ window.SONGS = [
     "album": "Hug",
     "albumType": "디지털 싱글",
     "year": 2025,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/41/27/ac/4127ac96-1c35-c861-32eb-b75349eae330/888735951169.png/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/41/27/ac/4127ac96-1c35-c861-32eb-b75349eae330/888735951169.png/600x600bb.jpg",
+    "luckyVerses": [
+      {
+        "lyric": "너무 감사해 많이 행복해",
+        "lyricSource": "https://www.melon.com/song/detail.htm?songId=38433535"
+      }
+    ]
   },
   {
     "title": "Odyssey",
@@ -506,6 +524,14 @@ window.SONGS = [
         "lyricKo": "붉게 물든 해돋이 / 계속해, 고개를 높이 들어",
         "time": 71,
         "lyricSource": "https://www.melon.com/song/detail.htm?songId=602248117"
+      },
+      {
+        "lyric": "I can’t stop\n오르겠어",
+        "lyricSource": "https://www.melon.com/song/detail.htm?songId=602248117"
+      },
+      {
+        "lyric": "날개를 펴 SOAR\n더 높이 가 I want more",
+        "lyricSource": "https://www.melon.com/song/detail.htm?songId=602248117"
       }
     ]
   },
@@ -531,7 +557,13 @@ window.SONGS = [
     "album": "Ⅱ",
     "albumType": "미니 2집",
     "year": 2026,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/aa/d2/56aad2f8-57d7-ce76-a6ed-447c0d49c7f9/888735955167.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/aa/d2/56aad2f8-57d7-ce76-a6ed-447c0d49c7f9/888735955167.jpg/600x600bb.jpg",
+    "luckyVerses": [
+      {
+        "lyric": "망설임은 D-D-D-D-Done",
+        "lyricSource": "https://www.melon.com/song/detail.htm?songId=602248119"
+      }
+    ]
   },
   {
     "title": "Overdrive",
@@ -555,7 +587,13 @@ window.SONGS = [
     "album": "Ⅱ",
     "albumType": "미니 2집",
     "year": 2026,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/aa/d2/56aad2f8-57d7-ce76-a6ed-447c0d49c7f9/888735955167.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/aa/d2/56aad2f8-57d7-ce76-a6ed-447c0d49c7f9/888735955167.jpg/600x600bb.jpg",
+    "luckyVerses": [
+      {
+        "lyric": "시작했다면 고민 말자\n움직일 시간",
+        "lyricSource": "https://www.melon.com/song/detail.htm?songId=602248121"
+      }
+    ]
   },
   {
     "title": "In a Loop",
@@ -564,7 +602,17 @@ window.SONGS = [
     "album": "Ⅱ",
     "albumType": "미니 2집",
     "year": 2026,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/aa/d2/56aad2f8-57d7-ce76-a6ed-447c0d49c7f9/888735955167.jpg/600x600bb.jpg"
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/aa/d2/56aad2f8-57d7-ce76-a6ed-447c0d49c7f9/888735955167.jpg/600x600bb.jpg",
+    "luckyVerses": [
+      {
+        "lyric": "가끔 헤맨대도 어때\n더 완벽해질 내일",
+        "lyricSource": "https://www.melon.com/song/detail.htm?songId=602248122"
+      },
+      {
+        "lyric": "더 완벽해질 내일\nI’m feeling something new",
+        "lyricSource": "https://www.melon.com/song/detail.htm?songId=602248122"
+      }
+    ]
   },
   {
     "title": "Sunburst",
