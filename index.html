@@ -9,27 +9,23 @@
   <meta name="twitter:card" content="summary">
   <meta property="og:title" content="라이즈 새해 첫 곡 뽑기">
   <meta property="og:description" content="최애 멤버를 고르고 나의 새해 첫 곡과 행운의 가사를 뽑아보세요.">
-  <meta name="theme-color" content="#fff7f0">
+  <meta name="theme-color" content="#f4f2ec">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
   <link rel="preload" href="fonts/NimbusSans-BoldItalic.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="sky" aria-hidden="true">
-    <div class="sun"></div>
-  </div>
-
   <main class="wrap">
     <header class="hero">
       <p class="eyebrow">RIIZE · NEW YEAR <span id="year"></span></p>
-      <h1>새해 첫 곡,<br>라이즈가 골라줄게</h1>
-      <p class="lead">희망찬 가사와 함께하고 싶다면 행운곡을,<br>완전 랜덤에 맡겨보고 싶다면 전곡을 뽑아보세요.</p>
+      <h1>올해의 첫<br>트랙은?</h1>
+      <p class="lead">행운곡은 희망찬 가사가 담긴 곡 중에서,<br>랜덤은 라이즈 전곡 중에서 골라요.</p>
     </header>
 
     <section class="stage" aria-live="polite">
       <div id="idle" class="idle">
         <div class="sleeve" aria-hidden="true"><div class="vinyl"></div><div class="jacket"><b>RIIZE</b><i>First Song</i></div></div>
-        <p>올해의 첫 곡이 기다리고 있어요</p>
+        
       </div>
 
       <div id="shuffle" class="shuffle" hidden>
@@ -63,8 +59,8 @@
       <label for="favorite">행운곡 최애 파트</label>
       <select id="favorite"><option value="">전체 멤버</option></select>
     <div class="actions">
-      <button id="drawLucky" class="btn primary" type="button">🍀 행운곡 뽑기</button>
-      <button id="drawAll" class="btn secondary" type="button">🎵 전곡 뽑기</button>
+      <button id="drawLucky" class="btn primary" type="button">행운곡 뽑기</button>
+      <button id="drawAll" class="btn secondary" type="button">랜덤 뽑기</button>
     </div>
     </div>
     <div class="result-actions" id="resultActions" hidden>
