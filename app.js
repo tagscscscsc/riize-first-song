@@ -112,7 +112,7 @@
     }
     els.heading.textContent = cardHeading();
     els.title.textContent = song.title;
-    els.meta.textContent = song.album;
+    els.meta.textContent = [song.album, song.year].filter(Boolean).join(" · ");
 
     // 행운의 가사는 행운곡 뽑기에서만 보여 줌
     const lucky = mode === "lucky" ? song.lucky : null;

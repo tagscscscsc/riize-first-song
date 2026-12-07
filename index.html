@@ -12,14 +12,13 @@
   <meta name="theme-color" content="#fff2e6">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
   <link rel="preload" href="fonts/NimbusSans-BoldItalic.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=apricot">
+  <link rel="stylesheet" href="style.css?v=draw-hints">
 </head>
 <body>
   <main class="wrap">
     <header class="hero">
       <p class="eyebrow">RIIZE · NEW YEAR <span id="year"></span></p>
       <h1 id="pageHeading">라이즈 새해 첫 곡 뽑기</h1>
-      <p class="lead">행운곡은 새해 첫 곡이랑 어울리는 가사 중에서 뽑고, 랜덤은 진짜 랜덤입니다...</p>
     </header>
 
     <section class="stage" aria-live="polite">
@@ -50,10 +49,16 @@
     <div class="draw-controls" id="drawControls">
       <label for="nickname">닉네임 (선택)</label>
       <input id="nickname" maxlength="24" autocomplete="off" placeholder="닉네임 입력">
-    <div class="actions">
-      <button id="drawLucky" class="btn primary" type="button">행운곡 뽑기</button>
-      <button id="drawAll" class="btn secondary" type="button">랜덤 뽑기</button>
-    </div>
+      <div class="actions">
+        <div>
+          <button id="drawLucky" class="btn primary" type="button" aria-describedby="luckyHint">행운곡 뽑기</button>
+          <p id="luckyHint">새해 첫 곡이랑 어울리는 가사 중에서 뽑아요.</p>
+        </div>
+        <div>
+          <button id="drawAll" class="btn secondary" type="button" aria-describedby="randomHint">랜덤 뽑기</button>
+          <p id="randomHint">랜덤은 진짜 랜덤입니다...</p>
+        </div>
+      </div>
     </div>
     <div class="result-actions" id="resultActions" hidden>
       <button id="redraw" class="btn secondary" type="button">다시뽑기</button>
@@ -80,7 +85,7 @@
     <footer class="foot">@bamiize</footer>
   </main>
 
-  <script src="songs.js?v=apricot"></script><script src="albums.js?v=apricot"></script>
-  <script src="card.js?v=apricot"></script><script src="app.js?v=apricot"></script><script src="maker.js?v=apricot"></script>
+  <script src="songs.js?v=draw-hints"></script><script src="albums.js?v=draw-hints"></script>
+  <script src="card.js?v=draw-hints"></script><script src="app.js?v=draw-hints"></script><script src="maker.js?v=draw-hints"></script>
 </body>
 </html>
