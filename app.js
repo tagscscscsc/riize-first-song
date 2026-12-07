@@ -249,7 +249,7 @@
     if (currentMode === "lucky" && current.selectedVerse) {
       text += `\n🍀 "${current.selectedVerse.lyric.replace(/\n/g, " ")}"`;
     }
-    const url = location.protocol.startsWith("http") ? location.origin + location.pathname : undefined;
+    const url = location.protocol.startsWith("http") ? "https://riize-first-song.pages.dev/?card=group" : undefined;
     return { text, url };
   }
 
