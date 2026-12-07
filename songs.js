@@ -30,7 +30,7 @@ window.SONGS = [
     "album": "Get A Guitar",
     "albumType": "싱글",
     "year": 2023,
-    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/cf/bb/1c/cfbb1cef-2acf-cf07-2780-95d99e05ecd5/196871664202.jpg/600x600bb.jpg",
+    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/00/06/8a/00068a27-d5f9-f7a3-c593-d564a8c0e709/888735944703.jpg/600x600bb.jpg",
     "lucky": {
       "parts": [
         "소희"

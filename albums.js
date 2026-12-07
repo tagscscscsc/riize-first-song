@@ -204,6 +204,17 @@ window.RELEASES = [
     "palette": "Talk Saxy"
   },
   {
+    "name": "Get A Guitar - Single",
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/00/06/8a/00068a27-d5f9-f7a3-c593-d564a8c0e709/888735944703.jpg/600x600bb.jpg",
+    "date": "2023-09-04",
+    "tracks": [
+      "Get A Guitar",
+      "Memories"
+    ],
+    "label": "Get A Guitar - Single (2023-09-04)",
+    "palette": "Get A Guitar"
+  },
+  {
     "name": "Memories - Single",
     "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/94/f7/4a/94f74ac4-d84b-2ea5-e62c-81ac1f1d0050/888735944642.jpg/600x600bb.jpg",
     "date": "2023-08-21",
