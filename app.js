@@ -240,7 +240,7 @@
     resultImage = "";
     document.body.classList.remove("has-result");
     for (const key of ["paper", "ink", "accent"]) document.body.style.removeProperty("--album-" + key);
-    document.querySelector('meta[name="theme-color"]').content = "#f4f2ec";
+    document.querySelector('meta[name="theme-color"]').content = "#ff963f";
     els.heading.textContent = landingTitle;
     els.card.hidden = true;
     els.idle.hidden = false;

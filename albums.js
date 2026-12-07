@@ -6,7 +6,8 @@ window.RELEASES = [
     "date": "2026-10-25",
     "tracks": [
       "Insomnia"
-    ]
+    ],
+    "palette": "Insomnia"
   },
   {
     "name": "Sunburst - Single",
@@ -14,9 +15,9 @@ window.RELEASES = [
     "date": "2026-08-26",
     "tracks": [
       "Sunburst",
-      "Rise Over",
-      "KILL SHOT"
-    ]
+      "Rise Over"
+    ],
+    "palette": "Sunburst"
   },
   {
     "name": "Ⅱ - The 2nd Mini Album - EP",
@@ -29,31 +30,8 @@ window.RELEASES = [
       "Overdrive",
       "Like a Bomb",
       "In a Loop"
-    ]
-  },
-  {
-    "name": "KILL SHOT - Single",
-    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2f/22/86/2f22865f-84f9-a2a5-1f47-f635964285fc/26UMGIM35620.rgb.jpg/600x600bb.jpg",
-    "date": "2026-04-19",
-    "tracks": [
-      "KILL SHOT"
-    ]
-  },
-  {
-    "name": "Perfect Crown (Original Soundtrack) Pt. 4 - Single",
-    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/26/05/72260543-722a-2992-9af8-694b0de15d3b/cover_KM0024497_1.jpg/600x600bb.jpg",
-    "date": "2026-04-18",
-    "tracks": [
-      "Behind The Shine"
-    ]
-  },
-  {
-    "name": "Perfect Crown (Original Soundtrack) Special",
-    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6d/d9/29/6dd92919-9a73-a3f9-85d8-a454b8f7b567/cover_KM0024640_1.jpg/600x600bb.jpg",
-    "date": "2026-04-18",
-    "tracks": [
-      "Behind The Shine"
-    ]
+    ],
+    "palette": "Ⅱ"
   },
   {
     "name": "All of You - Single",
@@ -63,7 +41,8 @@ window.RELEASES = [
       "All of You",
       "Flashlight"
     ],
-    "label": "All of You - Single (2026-02-17)"
+    "label": "All of You - Single (2026-02-17)",
+    "palette": "All of You"
   },
   {
     "name": "All of You - Single",
@@ -72,7 +51,8 @@ window.RELEASES = [
     "tracks": [
       "All of You"
     ],
-    "label": "All of You - Single (2026-02-09)"
+    "label": "All of You - Single (2026-02-09)",
+    "palette": "All of You"
   },
   {
     "name": "Fame - Single",
@@ -82,7 +62,8 @@ window.RELEASES = [
       "Something's in the Water",
       "Fame",
       "Sticky Like"
-    ]
+    ],
+    "palette": "Fame"
   },
   {
     "name": "ODYSSEY - The 1st Album",
@@ -99,7 +80,8 @@ window.RELEASES = [
       "모든 하루의 끝 (The End of the Day)",
       "Inside My Love",
       "Another Life"
-    ]
+    ],
+    "palette": "ODYSSEY"
   },
   {
     "name": "Hug - Single",
@@ -107,7 +89,8 @@ window.RELEASES = [
     "date": "2025-01-08",
     "tracks": [
       "Hug"
-    ]
+    ],
+    "palette": "Hug"
   },
   {
     "name": "2025 SMTOWN : THE CULTURE, THE FUTURE",
@@ -115,15 +98,8 @@ window.RELEASES = [
     "date": "2025-01-08",
     "tracks": [
       "Hug"
-    ]
-  },
-  {
-    "name": "RE:WORKS - Single",
-    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/36/b9/29/36b9298e-20a7-3280-656f-01aeceba554b/888735949739.jpg/600x600bb.jpg",
-    "date": "2024-10-10",
-    "tracks": [
-      "Memories"
-    ]
+    ],
+    "palette": "Hug"
   },
   {
     "name": "RIIZING : Epilogue - The 1st Mini Album",
@@ -139,7 +115,8 @@ window.RELEASES = [
       "One Kiss",
       "Talk Saxy",
       "Love 119"
-    ]
+    ],
+    "palette": "RIIZING : Epilogue"
   },
   {
     "name": "Lucky - Single",
@@ -147,17 +124,9 @@ window.RELEASES = [
     "date": "2024-07-14",
     "tracks": [
       "Lucky",
-      "Be My Next",
-      "Same Key"
-    ]
-  },
-  {
-    "name": "Same Key - Single",
-    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/42/29/7d/42297dd0-e0f2-7ee9-369f-87407388e3da/24UMGIM70956.rgb.jpg/600x600bb.jpg",
-    "date": "2024-07-14",
-    "tracks": [
-      "Same Key"
-    ]
+      "Be My Next"
+    ],
+    "palette": "Lucky"
   },
   {
     "name": "RIIZING - The 1st Mini Album",
@@ -172,15 +141,8 @@ window.RELEASES = [
       "One Kiss",
       "Talk Saxy",
       "Love 119"
-    ]
-  },
-  {
-    "name": "iScreaM Vol.32 : Impossible Remix - Single",
-    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e1/98/c4/e198c47a-1172-d8ba-e0d1-1e89db0034f6/888735947902.jpg/600x600bb.jpg",
-    "date": "2024-06-04",
-    "tracks": [
-      "Impossible"
-    ]
+    ],
+    "palette": "RIIZING"
   },
   {
     "name": "RIIZING - EP",
@@ -192,7 +154,8 @@ window.RELEASES = [
       "9 Days",
       "Honestly",
       "One Kiss"
-    ]
+    ],
+    "palette": "RIIZING"
   },
   {
     "name": "Impossible - Single",
@@ -201,7 +164,8 @@ window.RELEASES = [
     "tracks": [
       "Impossible",
       "Siren"
-    ]
+    ],
+    "palette": "Impossible"
   },
   {
     "name": "Siren - Single",
@@ -209,7 +173,8 @@ window.RELEASES = [
     "date": "2024-04-05",
     "tracks": [
       "Siren"
-    ]
+    ],
+    "palette": "Siren"
   },
   {
     "name": "Love 119 - Single",
@@ -217,7 +182,8 @@ window.RELEASES = [
     "date": "2024-01-05",
     "tracks": [
       "Love 119"
-    ]
+    ],
+    "palette": "Love 119"
   },
   {
     "name": "iScreaM Vol. 28: Get A Guitar (Remixes) - EP",
@@ -225,25 +191,8 @@ window.RELEASES = [
     "date": "2023-12-16",
     "tracks": [
       "Get A Guitar"
-    ]
-  },
-  {
-    "name": "Get A Guitar - Single",
-    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/0f/19/49/0f1949d9-bc52-9f6a-db33-f3afa3932036/196871575034.jpg/600x600bb.jpg",
-    "date": "2023-11-09",
-    "tracks": [
-      "Get A Guitar"
     ],
-    "label": "Get A Guitar - Single (2023-11-09)"
-  },
-  {
-    "name": "씰룩 (SEALOOK) [Original Soundtrack] - Single",
-    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/36/99/45/369945c8-2e17-d8e2-5637-a7ebc33a1dd9/8804775324482.jpg/600x600bb.jpg",
-    "date": "2023-11-04",
-    "tracks": [
-      "HAPPY! HAPPY! HAPPY!",
-      "Look at me SEALOOK"
-    ]
+    "palette": "Get A Guitar"
   },
   {
     "name": "Talk Saxy - Single",
@@ -251,17 +200,8 @@ window.RELEASES = [
     "date": "2023-10-29",
     "tracks": [
       "Talk Saxy"
-    ]
-  },
-  {
-    "name": "Get A Guitar - Single",
-    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/00/06/8a/00068a27-d5f9-f7a3-c593-d564a8c0e709/888735944703.jpg/600x600bb.jpg",
-    "date": "2023-09-04",
-    "tracks": [
-      "Get A Guitar",
-      "Memories"
     ],
-    "label": "Get A Guitar - Single (2023-09-04)"
+    "palette": "Talk Saxy"
   },
   {
     "name": "Memories - Single",
@@ -269,11 +209,11 @@ window.RELEASES = [
     "date": "2023-08-21",
     "tracks": [
       "Memories"
-    ]
+    ],
+    "palette": "Memories"
   }
 ];
 
 function releaseSong(song, release) {
-  const palette = window.SONGS.find(s => s.artwork === release.art)?.album || song.album;
-  return {...song, album:release.label || release.name, artwork:release.art, albumType:"", year:release.date.slice(0,4), palette};
+  return {...song, album:release.label || release.name, artwork:release.art, albumType:"", year:release.date.slice(0,4), palette:release.palette};
 }
