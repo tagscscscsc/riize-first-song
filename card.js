@@ -36,7 +36,7 @@ function drawSongCard(canvas, song, cover, lyrics) {
   const ctx = canvas.getContext("2d");
   const heading = (document.getElementById("nickname").value.trim() || "나") + "의 새해 첫 곡";
   const year = document.getElementById("year").textContent;
-  const meta = [song.album, song.albumType, song.year].filter(Boolean).join(" · ");
+  const meta = song.album;
   const display = 'italic 700 46px "RIIZE Display", system-ui';
   const titleFont = 'italic 700 78px "RIIZE Display", system-ui';
   function wrap(value, font, width) {
