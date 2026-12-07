@@ -215,6 +215,9 @@
         useCORS: true,
         logging: false,
         onclone(doc, copy) {
+          // Resolve modern color-mix tokens to the poster inks supported by the PNG renderer.
+          copy.style.setProperty("--card-line", "var(--album-ink)");
+          copy.style.setProperty("--panel", "var(--album-paper)");
           for (const child of [...copy.children]) {
             if (!child.matches(".hero, .stage")) child.remove();
           }
