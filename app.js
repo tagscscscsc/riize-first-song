@@ -25,6 +25,7 @@
 
   let current = null;
   let currentMode = null;
+  let coverRequest = 0;
   let last = null;
   let busy = false;
 
@@ -90,7 +91,7 @@
   }
 
   function render(song, mode, coverOk) {
-    const [paper, ink, accent] = posterEditions[song.album] || posterEditions.Memories;
+    const [paper, ink, accent] = posterEditions[song.palette || song.album] || posterEditions.Memories;
     const body = document.body;
     body.style.setProperty("--album-paper", paper);
     body.style.setProperty("--album-ink", ink);
@@ -168,6 +169,7 @@
 
   function setBusy(on) {
     busy = on;
+    $("releasePicker").disabled = on;
     $("homeButton").disabled = on;
     $("resultActions").hidden = on;
     els.drawLucky.disabled = on;
@@ -179,8 +181,27 @@
     const pool = MODES[mode].pool;
     if (!pool.length) return toast("곡 데이터를 불러오지 못했어요");
     setBusy(true);
-    const song = pick(pool);
-    last = song;
+    ++coverRequest;
+    $("save").disabled = false;
+    const track = pick(pool);
+    last = track;
+    const editions = window.RELEASES.filter(release => release.tracks.includes(track.title));
+    const edition = mode === "all" ? pick(editions) : editions.find(item => item.art === track.artwork) || editions[0];
+    const song = releaseSong(track, edition);
+    const picker = $("releasePicker");
+    picker.replaceChildren(...editions.map((item, i) => new Option(item.label || item.name, i, false, item === edition)));
+    $("releaseChoice").hidden = editions.length < 2;
+    picker.onchange = async () => {
+      const request = ++coverRequest;
+      const next = releaseSong(track, editions[picker.selectedIndex]);
+      $("save").disabled = true;
+      const cover = await preload(next.artwork);
+      if (request !== coverRequest) return;
+      current = next;
+      preparePoster(next, cover, mode);
+      render(next, mode, cover);
+      $("save").disabled = false;
+    };
     current = song;
     currentMode = mode;
     const [, coverOk] = await Promise.all([
@@ -188,9 +209,7 @@
       preload(song.artwork),
     ]);
     await document.fonts.ready;
-    const poster = document.createElement("canvas");
-    drawSongCard(poster, song, coverOk, mode === "lucky" ? song.lucky.lyric.split("\n").slice(0,2) : []);
-    resultImage = poster.toDataURL("image/png");
+    preparePoster(song,coverOk,mode);
     render(current, mode, coverOk);
     confetti();
     for (const m of Object.keys(MODES)) els[MODES[m].button].classList.toggle("is-active", m === mode);
@@ -204,6 +223,11 @@
     return (nickname ? nickname + "의" : "나의") + " 새해 첫 곡";
   }
 
+  function preparePoster(song, image, mode) {
+    const poster = document.createElement("canvas");
+    drawSongCard(poster, song, image, mode === "lucky" ? song.lucky.lyric.split("\n").slice(0,2) : []);
+    resultImage = poster.toDataURL("image/png");
+  }
   let resultImage = "";
   function saveCard() {
     if (!busy && resultImage) showPoster(resultImage);
@@ -211,6 +235,7 @@
   $("redraw").onclick = () => { if (currentMode) draw(currentMode); };
   const landingTitle = els.heading.textContent;
   $("homeButton").onclick = () => {
+    ++coverRequest;
     current = currentMode = null;
     resultImage = "";
     document.body.classList.remove("has-result");

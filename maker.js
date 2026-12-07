@@ -6,13 +6,13 @@
   const selected = new Set();
   let previewUrl = "";
   let song, cover, coverVersion = 0, lyricsRequest;
-  const albums = [...new Set(songs.map(item => item.album))].reverse();
+  const albums = window.RELEASES;
   const albumButtons = new Map();
   function selectAlbum(album) {
     for (const [name, button] of albumButtons) button.setAttribute("aria-pressed", name === album);
     albumButtons.get(album).scrollIntoView({block:"nearest", inline:"nearest"});
-    el("albumName").textContent = album;
-    const tracks = songs.filter(item => item.album === album);
+    el("albumName").textContent = album.label || album.name;
+    const tracks = album.tracks.map(title=>releaseSong(songs.find(s=>s.title===title),album));
     el("tracks").replaceChildren(...tracks.map((item, index) => {
       const button = document.createElement("button");
       button.textContent = (index + 1) + "　" + item.title;
@@ -25,13 +25,13 @@
     el("tracks").firstElementChild.click();
   }
   for (const album of albums) {
-    const item = songs.find(track => track.album === album);
+
     const button = document.createElement("button");
     const image = new Image();
-    image.src = item.artwork;
-    image.alt = album;
+    image.src = album.art;
+    image.alt = album.label || album.name;
     image.loading = "lazy";
-    button.title = album;
+    button.title = image.alt;
     button.append(image);
     button.onclick = () => selectAlbum(album);
     albumButtons.set(album, button);
