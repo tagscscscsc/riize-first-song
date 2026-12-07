@@ -292,7 +292,15 @@ body.has-result {
 .has-result .card .cover-fallback { background:var(--panel); color:var(--album-ink); }
 
 h1,.lead { word-break:keep-all; }
-.has-result .cover-wrap { width:100%; margin:0; box-shadow:none; }
+.has-result .card .cover-wrap {
+  width:calc(100% - 40px);
+  margin:20px auto 0;
+  aspect-ratio:1;
+  border-radius:clamp(20px, 5vw, 32px);
+  overflow:hidden;
+  box-shadow:0 8px 22px rgb(0 0 0 / .18);
+}
+.has-result .cover { border-radius:inherit; }
 .has-result .card { border-radius:var(--radius); }
 .has-result .stage { border-radius:var(--radius); }
 .has-result .listen a { color:var(--album-ink); background:var(--panel); border-radius:12px; }
