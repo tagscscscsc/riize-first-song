@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#f4f2ec">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
   <link rel="preload" href="fonts/NimbusSans-BoldItalic.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=bright-card-1">
+  <link rel="stylesheet" href="style.css?v=home-controls">
 </head>
 <body>
   <main class="wrap">
@@ -67,18 +67,19 @@
       <h3 id="albumName"></h3><div id="tracks" role="group" aria-labelledby="albumName"></div>
       <label>커버 이미지 <input id="photo" type="file" accept="image/*"></label>
       <button type="button" id="resetCover" hidden>앨범 커버로 돌아가기</button>
-      <fieldset><legend>카드에 넣을 가사 (최대 2줄)</legend>
+      <fieldset><legend>카드에 넣을 가사를 선택 (최대 2줄)</legend>
         <p id="lyricsStatus" role="status"></p><div id="choices"></div>
       </fieldset>
       <canvas id="preview" aria-label="내가 만든 카드 미리보기"></canvas>
       <p id="coverStatus" role="status"></p>
-      <button type="button" class="btn primary" id="exportCard">포스터 이미지 보기</button>
+      <button type="button" class="btn primary" id="exportCard">이미지 저장</button>
     </details>
+    <button type="button" id="homeButton" class="btn ghost">처음으로</button>
     <dialog id="posterDialog"><button type="button" id="closePoster" autofocus>닫기</button><p id="posterStatus" role="status">이미지를 길게 눌러 사진에 저장하세요.</p><img id="posterImage" alt="나의 새해 첫 곡 포스터"></dialog>
     <footer class="foot">@bamiize</footer>
   </main>
 
   <script src="songs.js"></script>
-  <script src="card.js?v=bright-card-1"></script><script src="app.js?v=bright-card-1"></script><script src="maker.js?v=bright-card-1"></script>
+  <script src="card.js?v=bright-card-1"></script><script src="app.js?v=home-controls"></script><script src="maker.js?v=home-controls"></script>
 </body>
 </html>
