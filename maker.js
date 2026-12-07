@@ -102,7 +102,7 @@
     el("choices").replaceChildren();
     el("photo").value = "";
     loadCover();
-    song.lucky?.lyric.split("\n").forEach(offer);
+    for (const verse of song.luckyVerses || []) verse.lyric.split("\n").forEach(offer);
     refresh();
     el("lyricsStatus").textContent = "곡 가사를 불러오는 중…";
     try {

@@ -3,7 +3,7 @@
 
   const ALL = window.SONGS || [];
   const MODES = {
-    lucky: { pool: ALL.filter((s) => s.lucky), button: "drawLucky" },
+    lucky: { pool: ALL.filter((s) => s.luckyVerses?.length), button: "drawLucky" },
     all: { pool: ALL, button: "drawAll" },
   };
 
@@ -114,7 +114,7 @@
     els.meta.textContent = [song.album, song.year].filter(Boolean).join(" · ");
 
     // 행운의 가사는 행운곡 뽑기에서만 보여 줌
-    const lucky = mode === "lucky" ? song.lucky : null;
+    const lucky = mode === "lucky" ? song.selectedVerse : null;
     els.lyricBox.hidden = !lucky;
     if (lucky) {
       els.lyric.textContent = lucky.lyric;
@@ -189,6 +189,7 @@
     const editions = window.RELEASES.filter(release => release.tracks.includes(track.title));
     const edition = mode === "all" ? pick(editions) : editions.find(item => item.art === track.artwork) || editions[0];
     const song = releaseSong(track, edition);
+    if (mode === "lucky") song.selectedVerse = pick(track.luckyVerses);
     current = song;
     currentMode = mode;
     const [, coverOk] = await Promise.all([
@@ -212,7 +213,7 @@
 
   function preparePoster(song, image, mode) {
     const poster = document.createElement("canvas");
-    drawSongCard(poster, song, image, mode === "lucky" ? song.lucky.lyric.split("\n").slice(0,2) : []);
+    drawSongCard(poster, song, image, mode === "lucky" ? song.selectedVerse.lyric.split("\n").slice(0,2) : []);
     resultImage = poster.toDataURL("image/png");
   }
   let resultImage = "";
@@ -245,8 +246,8 @@
 
   function shareContent() {
     let text = `🌅 ${newYear} ${cardHeading()}은 RIIZE '${current.title}'`;
-    if (currentMode === "lucky" && current.lucky) {
-      text += `\n🍀 "${current.lucky.lyric.replace(/\n/g, " ")}"`;
+    if (currentMode === "lucky" && current.selectedVerse) {
+      text += `\n🍀 "${current.selectedVerse.lyric.replace(/\n/g, " ")}"`;
     }
     const url = location.protocol.startsWith("http") ? location.origin + location.pathname : undefined;
     return { text, url };
