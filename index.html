@@ -6,22 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>라이즈 새해 첫 곡 뽑기</title>
   <meta name="description" content="RIIZE 노래 중 새해 첫 곡으로 듣기 좋은 희망찬 곡과 행운의 가사를 랜덤으로 뽑아드려요.">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="라이즈 새해 첫 곡 뽑기">
   <meta name="twitter:description" content="나의 새해 첫 곡과 행운의 가사를 뽑아보세요.">
-  <meta name="twitter:image" content="https://riize-first-song.pages.dev/riize-group-card.jpg">
-  <meta name="twitter:image:alt" content="선글라스를 쓴 라이즈 여섯 멤버의 거울 셀카">
-  <meta property="og:image" content="https://riize-first-song.pages.dev/share-cover.jpg">
+  <meta name="twitter:image" content="https://riize-first-song.pages.dev/riize-track-team.jpg">
+  <meta name="twitter:image:alt" content="트랙 위에서 트로피를 든 라이즈 여섯 멤버">
+  <meta property="og:image" content="https://riize-first-song.pages.dev/riize-track-team.jpg">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="550">
-  <meta property="og:image:height" content="550">
-  <meta property="og:image:alt" content="선글라스를 쓴 라이즈 여섯 멤버의 거울 셀카">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="856">
+  <meta property="og:image:alt" content="트랙 위에서 트로피를 든 라이즈 여섯 멤버">
   <meta property="og:title" content="라이즈 새해 첫 곡 뽑기">
   <meta property="og:description" content="나의 새해 첫 곡과 행운의 가사를 뽑아보세요.">
   <meta name="theme-color" content="#fff2e6">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
   <link rel="preload" href="fonts/NimbusSans-BoldItalic.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=draw-hints">
+  <link rel="stylesheet" href="style.css?v=photo-cover">
 </head>
 <body>
   <main class="wrap">
@@ -37,10 +37,11 @@
       </div>
 
       <article id="card" class="card" hidden>
-        <div class="cover-wrap">
+        <button type="button" id="changeCover" class="cover-wrap" aria-label="내 사진으로 앨범 표지 교체" title="내 사진으로 앨범 표지 교체">
           <img id="cover" class="cover" alt="" width="600" height="600">
-          <div id="coverFallback" class="cover-fallback" hidden></div>
-        </div>
+          <span id="coverFallback" class="cover-fallback" hidden></span>
+        </button>
+        <input id="resultPhoto" type="file" accept="image/*" hidden>
         <div class="card-body">
 
           <h2 id="title" class="title"></h2>
@@ -84,7 +85,7 @@
       <fieldset><legend>카드에 넣을 가사를 선택 (최대 2줄)</legend>
         <p id="lyricsStatus" role="status"></p><div id="choices"></div>
       </fieldset>
-      <canvas id="preview" aria-label="내가 만든 카드 미리보기"></canvas>
+      <button class="preview-button" type="button" id="changeMakerCover" aria-label="내 사진으로 카드 표지 교체"><canvas id="preview" aria-label="내가 만든 카드 미리보기"></canvas></button>
       <p id="coverStatus" role="status"></p>
       <button type="button" class="btn primary" id="exportCard">이미지 저장</button>
     </details>
@@ -94,6 +95,6 @@
   </main>
 
   <script src="songs.js?v=lucky-verses"></script><script src="albums.js?v=draw-hints"></script>
-  <script src="card.js?v=draw-hints"></script><script src="app.js?v=x-group-card"></script><script src="maker.js?v=lucky-verses"></script>
+  <script src="card.js?v=draw-hints"></script><script src="app.js?v=photo-cover"></script><script src="maker.js?v=photo-cover"></script>
 </body>
 </html>

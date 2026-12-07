@@ -124,6 +124,7 @@
   el("maker").ontoggle = () => { if (el("maker").open && !song) selectAlbum(albums[0]); };
 
   el("nickname").addEventListener("input", draw);
+  el("changeMakerCover").onclick = () => el("photo").click();
   el("photo").onchange = () => loadCover(el("photo").files[0]);
   el("resetCover").onclick = () => { el("photo").value = ""; loadCover(); };
 
