@@ -6,6 +6,8 @@
 window.SONGS = [
   {
     "title": "Memories",
+    "melonId": "36717265",
+    "spotifyId": "542DRppCDMWVWmjRgROlGM",
     "album": "Memories",
     "albumType": "선공개 싱글",
     "year": 2023,
@@ -21,6 +23,8 @@ window.SONGS = [
   },
   {
     "title": "Get A Guitar",
+    "melonId": "36717264",
+    "spotifyId": "4H65EdACzwqV8sTt3dDyA0",
     "album": "Get A Guitar",
     "albumType": "싱글",
     "year": 2023,
@@ -36,6 +40,8 @@ window.SONGS = [
   },
   {
     "title": "Talk Saxy",
+    "melonId": "36909298",
+    "spotifyId": "4npPnnHTaFr8A60wtXCwt3",
     "album": "Talk Saxy",
     "albumType": "디지털 싱글",
     "year": 2023,
@@ -43,6 +49,8 @@ window.SONGS = [
   },
   {
     "title": "HAPPY! HAPPY! HAPPY!",
+    "melonId": "36936791",
+    "spotifyId": "3NMclPHkPsrWaN8kiJOsJu",
     "album": "씰룩 (SEALOOK) OST",
     "albumType": "OST",
     "year": 2023,
@@ -50,6 +58,8 @@ window.SONGS = [
   },
   {
     "title": "Look at me SEALOOK",
+    "melonId": "36936792",
+    "spotifyId": "1gEUGSfE84nVO0welqLGTD",
     "album": "씰룩 (SEALOOK) OST",
     "albumType": "OST",
     "year": 2023,
@@ -57,6 +67,8 @@ window.SONGS = [
   },
   {
     "title": "Love 119",
+    "melonId": "37098744",
+    "spotifyId": "6cDdlf2UFXcm0oaIf7wKjc",
     "album": "Love 119",
     "albumType": "디지털 싱글",
     "year": 2024,
@@ -64,6 +76,8 @@ window.SONGS = [
   },
   {
     "title": "Impossible",
+    "melonId": "37431365",
+    "spotifyId": "4OAQRfJoMH4t8J3kedYUwu",
     "album": "Impossible",
     "albumType": "선공개 싱글",
     "year": 2024,
@@ -79,6 +93,8 @@ window.SONGS = [
   },
   {
     "title": "Boom Boom Bass",
+    "melonId": "37640352",
+    "spotifyId": "77nbtgrsJ3ZfqRyzjKIc9r",
     "album": "RIIZING",
     "albumType": "미니 1집",
     "year": 2024,
@@ -86,6 +102,8 @@ window.SONGS = [
   },
   {
     "title": "Siren",
+    "melonId": "37378932",
+    "spotifyId": "4S1xNvYGZf7J4QMjZIe5p4",
     "album": "RIIZING",
     "albumType": "미니 1집",
     "year": 2024,
@@ -93,6 +111,8 @@ window.SONGS = [
   },
   {
     "title": "9 Days",
+    "melonId": "37463419",
+    "spotifyId": "0kNsGuJaLAPXxIGza8E9JI",
     "album": "RIIZING",
     "albumType": "미니 1집",
     "year": 2024,
@@ -108,6 +128,8 @@ window.SONGS = [
   },
   {
     "title": "Honestly",
+    "melonId": "37463420",
+    "spotifyId": "1Ad5wvjRFxgtnXGgudg1sp",
     "album": "RIIZING",
     "albumType": "미니 1집",
     "year": 2024,
@@ -115,6 +137,8 @@ window.SONGS = [
   },
   {
     "title": "One Kiss",
+    "melonId": "37463421",
+    "spotifyId": "1uoRQDMnSESWqt2zIttGZy",
     "album": "RIIZING",
     "albumType": "미니 1집",
     "year": 2024,
@@ -130,6 +154,8 @@ window.SONGS = [
   },
   {
     "title": "Same Key",
+    "melonId": "37767096",
+    "spotifyId": "7tFO9G4t5Yhv9E5VT86l6g",
     "album": "Same Key",
     "albumType": "일본 디지털 싱글",
     "year": 2024,
@@ -143,6 +169,8 @@ window.SONGS = [
   },
   {
     "title": "Lucky",
+    "melonId": "37824953",
+    "spotifyId": "4CnDbDsp8M84paAlyPpVpf",
     "album": "Lucky",
     "albumType": "일본 싱글",
     "year": 2024,
@@ -156,6 +184,8 @@ window.SONGS = [
   },
   {
     "title": "Be My Next",
+    "melonId": "37824954",
+    "spotifyId": "4qbd4V3cSPzXX1jXOnxJLS",
     "album": "Lucky",
     "albumType": "일본 싱글",
     "year": 2024,
@@ -163,6 +193,8 @@ window.SONGS = [
   },
   {
     "title": "Combo",
+    "melonId": "37956036",
+    "spotifyId": "2ehtxaFn31gfhARCEn8QtA",
     "album": "RIIZING : Epilogue",
     "albumType": "미니 1집 리패키지",
     "year": 2024,
@@ -170,6 +202,8 @@ window.SONGS = [
   },
   {
     "title": "Hug",
+    "melonId": "38433535",
+    "spotifyId": "1jQ86o9Vl4dBrH6uiQ2OU8",
     "album": "Hug",
     "albumType": "디지털 싱글",
     "year": 2025,
@@ -177,6 +211,8 @@ window.SONGS = [
   },
   {
     "title": "Odyssey",
+    "melonId": "38891295",
+    "spotifyId": "5tZHqRzYiwHLlAubJt7VQr",
     "album": "ODYSSEY",
     "albumType": "정규 1집",
     "year": 2025,
@@ -192,6 +228,8 @@ window.SONGS = [
   },
   {
     "title": "Bag Bad Back",
+    "melonId": "38891296",
+    "spotifyId": "5nIMaWairXgZsh8hjC1r26",
     "album": "ODYSSEY",
     "albumType": "정규 1집",
     "year": 2025,
@@ -207,6 +245,8 @@ window.SONGS = [
   },
   {
     "title": "잉걸 (Ember to Solar)",
+    "melonId": "38891297",
+    "spotifyId": "7KnQITHDqeTjKo4bsnFNgW",
     "album": "ODYSSEY",
     "albumType": "정규 1집",
     "year": 2025,
@@ -222,6 +262,8 @@ window.SONGS = [
   },
   {
     "title": "Fly Up",
+    "melonId": "38891298",
+    "spotifyId": "61JHSyyzMfvBfcB2ZK0HLI",
     "album": "ODYSSEY",
     "albumType": "정규 1집",
     "year": 2025,
@@ -237,6 +279,8 @@ window.SONGS = [
   },
   {
     "title": "Show Me Love",
+    "melonId": "38891299",
+    "spotifyId": "5CeLRBiMt8R6IC3Jtzym88",
     "album": "ODYSSEY",
     "albumType": "정규 1집",
     "year": 2025,
@@ -252,6 +296,8 @@ window.SONGS = [
   },
   {
     "title": "Passage",
+    "melonId": "38891300",
+    "spotifyId": "1ehb8IkIdAIhBKZixvQhRM",
     "album": "ODYSSEY",
     "albumType": "정규 1집",
     "year": 2025,
@@ -259,6 +305,8 @@ window.SONGS = [
   },
   {
     "title": "Midnight Mirage",
+    "melonId": "38891301",
+    "spotifyId": "4FlDdYU4AHFi0G4CtCNQA1",
     "album": "ODYSSEY",
     "albumType": "정규 1집",
     "year": 2025,
@@ -266,6 +314,8 @@ window.SONGS = [
   },
   {
     "title": "모든 하루의 끝 (The End of the Day)",
+    "melonId": "38891302",
+    "spotifyId": "6KwLumGEUxeyU4kWhmYdI1",
     "album": "ODYSSEY",
     "albumType": "정규 1집",
     "year": 2025,
@@ -282,6 +332,8 @@ window.SONGS = [
   },
   {
     "title": "Inside My Love",
+    "melonId": "38891303",
+    "spotifyId": "0ctTbnpZKsDjY7vG7jtPeM",
     "album": "ODYSSEY",
     "albumType": "정규 1집",
     "year": 2025,
@@ -289,6 +341,8 @@ window.SONGS = [
   },
   {
     "title": "Another Life",
+    "melonId": "38891304",
+    "spotifyId": "6AbWRIO4f1dYakGZidYHnz",
     "album": "ODYSSEY",
     "albumType": "정규 1집",
     "year": 2025,
@@ -304,6 +358,8 @@ window.SONGS = [
   },
   {
     "title": "Something's in the Water",
+    "melonId": "600552359",
+    "spotifyId": "3gcJOW2tySk09ctCx4BBOH",
     "album": "Fame",
     "albumType": "싱글 앨범",
     "year": 2025,
@@ -311,6 +367,8 @@ window.SONGS = [
   },
   {
     "title": "Fame",
+    "melonId": "600552360",
+    "spotifyId": "7pjjoNOZQW7H8pOSCFIvsX",
     "album": "Fame",
     "albumType": "싱글 앨범",
     "year": 2025,
@@ -318,6 +376,8 @@ window.SONGS = [
   },
   {
     "title": "Sticky Like",
+    "melonId": "600552361",
+    "spotifyId": "1MgkL3WARnRnQqM0DauHk4",
     "album": "Fame",
     "albumType": "싱글 앨범",
     "year": 2025,
@@ -325,6 +385,8 @@ window.SONGS = [
   },
   {
     "title": "All of You",
+    "melonId": "601236988",
+    "spotifyId": "3sc7FRK77DHSCmOTNo38Zv",
     "album": "All of You",
     "albumType": "일본 디지털 싱글",
     "year": 2026,
@@ -338,6 +400,8 @@ window.SONGS = [
   },
   {
     "title": "Flashlight",
+    "melonId": "601296375",
+    "spotifyId": "6mwlWvl6ccjr8wniZaEgzA",
     "album": "All of You",
     "albumType": "일본 싱글",
     "year": 2026,
@@ -351,6 +415,8 @@ window.SONGS = [
   },
   {
     "title": "Behind The Shine",
+    "melonId": "602003715",
+    "spotifyId": "2Q4aqRXHjfMpiAjGI8kq30",
     "album": "Perfect Crown OST Part 4",
     "albumType": "OST",
     "year": 2026,
@@ -358,6 +424,8 @@ window.SONGS = [
   },
   {
     "title": "KILL SHOT",
+    "melonId": "602887989",
+    "spotifyId": "1SsPQNFtjDze9XrLEoDkKF",
     "album": "KILL SHOT",
     "albumType": "일본 디지털 싱글",
     "year": 2026,
@@ -365,6 +433,8 @@ window.SONGS = [
   },
   {
     "title": "SOAR",
+    "melonId": "602248117",
+    "spotifyId": "1fgjvMrQqq1FwhFapIXC2O",
     "album": "Ⅱ",
     "albumType": "미니 2집",
     "year": 2026,
@@ -380,6 +450,8 @@ window.SONGS = [
   },
   {
     "title": "Do your dance",
+    "melonId": "602248118",
+    "spotifyId": "5POcU3tBNEXuIDgfYo4TEa",
     "album": "Ⅱ",
     "albumType": "미니 2집",
     "year": 2026,
@@ -387,6 +459,8 @@ window.SONGS = [
   },
   {
     "title": "D-D-Done",
+    "melonId": "602248119",
+    "spotifyId": "0tOocKgyXjm1LiLo0uOkVn",
     "album": "Ⅱ",
     "albumType": "미니 2집",
     "year": 2026,
@@ -394,6 +468,8 @@ window.SONGS = [
   },
   {
     "title": "Overdrive",
+    "melonId": "602248120",
+    "spotifyId": "5UTcFlwMFcnTnN7IwYGf6l",
     "album": "Ⅱ",
     "albumType": "미니 2집",
     "year": 2026,
@@ -401,6 +477,8 @@ window.SONGS = [
   },
   {
     "title": "Like a Bomb",
+    "melonId": "602248121",
+    "spotifyId": "7i41rwqPaLJto3sMXs9BTs",
     "album": "Ⅱ",
     "albumType": "미니 2집",
     "year": 2026,
@@ -408,6 +486,8 @@ window.SONGS = [
   },
   {
     "title": "In a Loop",
+    "melonId": "602248122",
+    "spotifyId": "7lBkZa2B6poAKTI1yGdREd",
     "album": "Ⅱ",
     "albumType": "미니 2집",
     "year": 2026,
@@ -415,6 +495,8 @@ window.SONGS = [
   },
   {
     "title": "Sunburst",
+    "melonId": "602609687",
+    "spotifyId": "7erjjY5wHoWFTmDoV3Mktq",
     "album": "Sunburst",
     "albumType": "일본 싱글",
     "year": 2026,
@@ -428,6 +510,8 @@ window.SONGS = [
   },
   {
     "title": "Rise Over",
+    "melonId": "602887988",
+    "spotifyId": "68OM4MnZrSR7JZQBGAYAnY",
     "album": "Sunburst",
     "albumType": "일본 싱글",
     "year": 2026,
@@ -441,6 +525,8 @@ window.SONGS = [
   },
   {
     "title": "Insomnia",
+    "melonId": "603692202",
+    "spotifyId": "5jC3lBWBcVdby76sqWwqAE",
     "album": "Insomnia",
     "albumType": "디지털 싱글",
     "year": 2026,

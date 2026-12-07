@@ -234,3 +234,14 @@ h1 { margin: 0; font-size: clamp(28px, 7.5vw, 40px); line-height: 1.2; letter-sp
 #exportCard { width: 100%; }
 
 h1, .eyebrow, .title { font-family: "RIIZE Display", system-ui, sans-serif; font-weight: 700; font-style: italic; }
+.album-strip { display:flex; overflow-x:auto; gap:8px; padding:12px 3px; scroll-snap-type:x proximity; }
+#albums button { flex:0 0 64px; scroll-snap-align:start; padding:2px; background:white; border:2px solid transparent; border-radius:10px; }
+#albums img { display:block; width:56px; height:56px; border-radius:6px; }
+#albums button[aria-pressed=true] { border-color:#ae4a20; }
+#tracks button, #choices button { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid #eadfd6; padding:12px; background:white; color:#332920; cursor:pointer; }
+#tracks button[aria-pressed=true], #choices button[aria-pressed=true] { background:#ffebd9; color:#76330f; font-weight:700; }
+#choices button:disabled { opacity:.55; }
+#posterDialog { border:0; border-radius:16px; padding:16px; max-width:92vw; max-height:92dvh; text-align:center; }
+#posterDialog::backdrop { background:#211c20b8; }
+#posterDialog img { display:block; max-width:100%; max-height:70dvh; width:auto; margin:auto; -webkit-touch-callout:default; }
+#closePoster { padding:8px 18px; cursor:pointer; }

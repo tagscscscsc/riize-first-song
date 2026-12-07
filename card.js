@@ -21,17 +21,12 @@ const posterEditions = {
   "Insomnia": ["ribbon", "#1a314d", "#bedffc", "#4d88af"]
 };
 
-function posterLines(song, selected) {
-  const originals = song.lucky?.lyric.split("\n") || [];
-  const translations = song.lucky?.lyricKo?.split(" / ") || [];
-  const lines = [];
-  for (const line of selected) {
-    lines.push(line);
-    const translation = translations[originals.indexOf(line)];
-    if (translation && /[ぁ-ヿ一-龯]/u.test(line)) lines.push(translation);
-  }
-  return lines;
+function showPoster(canvas) {
+  const dialog = document.getElementById("posterDialog");
+  document.getElementById("posterImage").src = canvas.toDataURL("image/png");
+  if (!dialog.open) dialog.showModal();
 }
+document.getElementById("closePoster").onclick = () => document.getElementById("posterDialog").close();
 
 function drawSongCard(canvas, song, cover, lyrics) {
   canvas.width = 1080;

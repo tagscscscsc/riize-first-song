@@ -23,7 +23,7 @@
     <header class="hero">
       <p class="eyebrow">RIIZE · NEW YEAR <span id="year"></span></p>
       <h1>새해 첫 곡,<br>라이즈가 골라줄게</h1>
-      <p class="lead">희망찬 가사와 함께하고 싶다면 행운곡을,<br>뜻밖의 노래를 만나고 싶다면 전곡을 뽑아보세요.</p>
+      <p class="lead">희망찬 가사와 함께하고 싶다면 행운곡을,<br>완전 랜덤에 맡겨보고 싶다면 전곡을 뽑아보세요.</p>
     </header>
 
     <section class="stage" aria-live="polite">
@@ -48,10 +48,7 @@
           <p id="meta" class="meta"></p>
 
           <blockquote id="lyricBox" class="lyric">
-            <p id="lyricTime" class="lyric-time"></p>
-            <p id="partInfo" class="meta"></p>
             <p id="lyric" class="lyric-text"></p>
-            <p id="lyricKo" class="lyric-ko"></p>
           </blockquote>
 
 
@@ -66,12 +63,13 @@
       <label for="favorite">행운곡 최애 파트</label>
       <select id="favorite"><option value="">전체 멤버</option></select>
     <div class="actions">
-      <button id="drawLucky" class="btn primary" type="button">🍀 행운곡 뽑기<small id="luckyCount"></small></button>
-      <button id="drawAll" class="btn secondary" type="button">🎵 전곡 뽑기<small id="allCount"></small></button>
+      <button id="drawLucky" class="btn primary" type="button">🍀 행운곡 뽑기</button>
+      <button id="drawAll" class="btn secondary" type="button">🎵 전곡 뽑기</button>
     </div>
     </div>
     <div class="result-actions" id="resultActions" hidden>
-      <button id="save" class="btn ghost" type="button">카드 이미지 저장</button>
+      <button id="redraw" class="btn secondary" type="button">다시 뽑기</button>
+      <button id="save" class="btn ghost" type="button">포스터 이미지 보기</button>
       <a id="shareX" class="btn ghost" rel="noreferrer">X에 공유하기</a>
       <button id="share" class="btn ghost" type="button" >내 첫 곡 공유하기</button>
     </div>
@@ -79,21 +77,20 @@
 
     <details id="maker">
       <summary>직접 카드 만들기</summary>
-      <label>곡 선택 <select id="makerSong"></select></label>
+      <div id="albums" class="album-strip" role="group" aria-label="앨범 선택"></div>
+      <h3 id="albumName"></h3><div id="tracks" role="group" aria-labelledby="albumName"></div>
       <label>커버 이미지 <input id="photo" type="file" accept="image/*"></label>
       <button type="button" id="resetCover" hidden>앨범 커버로 돌아가기</button>
       <fieldset><legend>카드에 넣을 가사 (최대 2줄)</legend>
         <p id="lyricsStatus" role="status"></p><div id="choices"></div>
-        <label>가사 직접 추가 <input id="extraLine" maxlength="150"></label>
-        <button type="button" id="addLine">한 줄 추가</button>
       </fieldset>
       <canvas id="preview" aria-label="내가 만든 카드 미리보기"></canvas>
       <p id="coverStatus" role="status"></p>
-      <button type="button" class="btn primary" id="exportCard">PNG로 저장</button>
+      <button type="button" class="btn primary" id="exportCard">포스터 이미지 보기</button>
     </details>
+    <dialog id="posterDialog"><button type="button" id="closePoster" autofocus>닫기</button><p>이미지를 길게 눌러 사진에 저장하세요.</p><img id="posterImage" alt="나의 새해 첫 곡 포스터"></dialog>
     <footer class="foot">
       <p>팬이 만든 비공식 사이트예요. 가사·앨범 이미지의 권리는 각 권리자에게 있으며, 가사는 일부 구절만 인용했어요.</p>
-      <p>가사 위치(분·초)는 LRCLIB 동기화 가사 기준이라 음원 사이트마다 1~2초 다를 수 있어요.</p>
       <p>앨범 표지: Apple iTunes</p>
     </footer>
   </main>

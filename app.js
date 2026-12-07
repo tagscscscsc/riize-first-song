@@ -11,8 +11,8 @@
   const els = {
     year: $("year"), idle: $("idle"), shuffle: $("shuffle"), shuffleTitle: $("shuffleTitle"),
     card: $("card"), cover: $("cover"), coverFallback: $("coverFallback"), badge: $("badge"),
-    title: $("title"), meta: $("meta"), lyricBox: $("lyricBox"), lyricTime: $("lyricTime"),
-    lyric: $("lyric"), lyricKo: $("lyricKo"), listen: $("listen"),
+    title: $("title"), meta: $("meta"), lyricBox: $("lyricBox"),
+    lyric: $("lyric"), listen: $("listen"),
     drawLucky: $("drawLucky"), drawAll: $("drawAll"), share: $("share"), toast: $("toast"),
   };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -21,8 +21,6 @@
   const now = new Date();
   const newYear = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
   els.year.textContent = newYear;
-  $("luckyCount").textContent = `${MODES.lucky.pool.length}곡 · 행운의 가사`;
-  $("allCount").textContent = `${MODES.all.pool.length}곡 전체`;
 
   const favorite = $("favorite");
   const luckySongs = MODES.lucky.pool;
@@ -39,9 +37,7 @@
   for (const member of ["쇼타로", "은석", "성찬", "원빈", "소희", "앤톤"]) {
     favorite.add(new Option(member, member));
   }
-  favorite.addEventListener("change", () => {
-    $("luckyCount").textContent = favoritePool().length + "곡 · 행운의 가사";
-  });
+
 
   let current = null;
   let currentMode = null;
@@ -56,13 +52,6 @@
       s = pool[buf[0] % pool.length];
     } while (pool.length > 1 && s === last);
     return s;
-  }
-
-  // 초 → "1분 34초" / "38초"
-  function formatTime(sec) {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return m ? `${m}분 ${s}초` : `${s}초`;
   }
 
   function preload(url) {
@@ -93,8 +82,8 @@
   function listenLinks(song) {
     const q = encodeURIComponent(`RIIZE ${song.title}`);
     return [
-      ["멜론", `https://www.melon.com/search/total/index.htm?q=${q}`],
-      ["Spotify", `https://open.spotify.com/search/${q}`],
+      ["멜론", `https://www.melon.com/song/detail.htm?songId=${song.melonId}`],
+      ["Spotify", `https://open.spotify.com/track/${song.spotifyId}`],
       ["YouTube", `https://www.youtube.com/results?search_query=${q}`],
     ];
   }
@@ -118,20 +107,7 @@
     const lucky = mode === "lucky" ? song.lucky : null;
     els.lyricBox.hidden = !lucky;
     if (lucky) {
-      els.lyricTime.textContent = `⏱ ${formatTime(lucky.time)}부터`;
-      els.lyricTime.setAttribute("aria-label", `이 가사는 ${formatTime(lucky.time)}부터 나와요`);
-      const info = $("partInfo");
-      info.hidden = !lucky.parts?.length;
-      if (!info.hidden) {
-        const source = document.createElement("a");
-        source.href = lucky.partSource;
-        source.textContent = "팬 파트표";
-        source.target = "_blank";
-        source.rel = "noopener noreferrer";
-        info.replaceChildren(lucky.parts.join(" → ") + " 파트 · ", source);
-      }
       els.lyric.textContent = lucky.lyric;
-      els.lyricKo.textContent = lucky.lyricKo || "";
     }
 
     els.listen.replaceChildren(
@@ -230,23 +206,20 @@
     }
     if (song !== current || busy) return;
     const lucky = currentMode === "lucky" ? song.lucky : null;
-    const lyrics = lucky ? posterLines(song, lucky.lyric.split("\n")).slice(0, 2) : [];
+    const lyrics = lucky ? lucky.lyric.split("\n").slice(0, 2) : [];
     drawSongCard(canvas, song, cover, lyrics);
-    const link = document.createElement("a");
-    link.href = canvas.toDataURL("image/png");
-    link.download = "RIIZE-" + current.title + ".png";
-    link.click();
+    showPoster(canvas);
   }
 
   $("nickname").addEventListener("input", () => { els.badge.textContent = cardHeading(); if (current) updateXLink(); });
+  $("redraw").onclick = () => draw(currentMode);
   $("save").addEventListener("click", saveCard);
 
   function shareContent() {
     let text = `🌅 ${newYear} ${cardHeading()}은 RIIZE '${current.title}'`;
     if (currentMode === "lucky" && current.lucky) {
-      text += `\n🍀 "${current.lucky.lyric.replace(/\n/g, " ")}" (${formatTime(current.lucky.time)})`;
+      text += `\n🍀 "${current.lucky.lyric.replace(/\n/g, " ")}"`;
     }
-    if (currentMode === "lucky" && current.lucky.lyricKo) text += "\n" + current.lucky.lyricKo;
     const url = location.protocol.startsWith("http") ? location.origin + location.pathname : undefined;
     return { text, url };
   }
