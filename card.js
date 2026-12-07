@@ -31,7 +31,7 @@ function showPoster(url) {
 document.getElementById("closePoster").onclick = () => document.getElementById("posterDialog").close();
 
 function drawSongCard(canvas, song, cover, lyrics) {
-  const [paper, ink, accent] = posterEditions[song.album] || posterEditions.Memories;
+  const [paper, ink, accent] = posterEditions[song.palette || song.album] || posterEditions.Memories;
   const ctx = canvas.getContext("2d");
   const heading = (document.getElementById("nickname").value.trim() || "나") + "의 새해 첫 곡";
   const year = document.getElementById("year").textContent;

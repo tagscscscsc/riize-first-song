@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#f4f2ec">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
   <link rel="preload" href="fonts/NimbusSans-BoldItalic.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=plain-clover">
+  <link rel="stylesheet" href="style.css?v=release-covers">
 </head>
 <body>
   <main class="wrap">
@@ -41,6 +41,7 @@
           <blockquote id="lyricBox" class="lyric">
             <p id="lyric" class="lyric-text"></p>
           </blockquote>
+          <label id="releaseChoice" hidden>앨범 표지 선택 <select id="releasePicker"></select></label>
           <div class="listen" id="listen"></div>
         </div>
       </article>
@@ -76,10 +77,11 @@
     </details>
     <button type="button" id="homeButton" class="btn ghost">처음으로</button>
     <dialog id="posterDialog"><button type="button" id="closePoster" autofocus>닫기</button><p id="posterStatus" role="status">이미지를 길게 눌러 사진에 저장하세요.</p><img id="posterImage" alt="나의 새해 첫 곡 포스터"></dialog>
+    <details id="gallery"><summary>전체 앨범 표지 보기</summary><div id="releaseGrid"></div></details>
     <footer class="foot">@bamiize</footer>
   </main>
 
-  <script src="songs.js"></script>
-  <script src="card.js?v=bright-card-1"></script><script src="app.js?v=home-controls"></script><script src="maker.js?v=home-controls"></script>
+  <script src="songs.js"></script><script src="albums.js"></script>
+  <script src="card.js?v=release-covers"></script><script src="app.js?v=release-covers"></script><script src="maker.js?v=release-covers"></script>
 </body>
 </html>
