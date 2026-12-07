@@ -41,7 +41,7 @@ window.RELEASES = [
       "All of You",
       "Flashlight"
     ],
-    "label": "All of You - Single (2026-02-17)",
+    "label": "All of You - Single (2곡)",
     "palette": "All of You"
   },
   {
@@ -51,7 +51,7 @@ window.RELEASES = [
     "tracks": [
       "All of You"
     ],
-    "label": "All of You - Single (2026-02-09)",
+    "label": "All of You - Single (1곡)",
     "palette": "All of You"
   },
   {
@@ -211,7 +211,6 @@ window.RELEASES = [
       "Get A Guitar",
       "Memories"
     ],
-    "label": "Get A Guitar - Single (2023-09-04)",
     "palette": "Get A Guitar"
   },
   {
@@ -226,5 +225,5 @@ window.RELEASES = [
 ];
 
 function releaseSong(song, release) {
-  return {...song, album:release.label || release.name, artwork:release.art, albumType:"", year:release.date.slice(0,4), palette:release.palette};
+  return {...song, album:release.name, artwork:release.art, albumType:"", year:release.date.slice(0,4), palette:release.palette};
 }

@@ -112,7 +112,7 @@
     }
     els.heading.textContent = cardHeading();
     els.title.textContent = song.title;
-    els.meta.textContent = [song.album, song.albumType, song.year].filter(Boolean).join(" · ");
+    els.meta.textContent = song.album;
 
     // 행운의 가사는 행운곡 뽑기에서만 보여 줌
     const lucky = mode === "lucky" ? song.lucky : null;
@@ -180,6 +180,11 @@
     if (busy) return;
     const pool = MODES[mode].pool;
     if (!pool.length) return toast("곡 데이터를 불러오지 못했어요");
+    if (document.body.classList.contains("has-result")) {
+      document.body.style.setProperty("--album-paper", "#fff2e6");
+      document.body.style.setProperty("--album-ink", "var(--draw-ink)");
+      document.querySelector('meta[name="theme-color"]').content = "#fff2e6";
+    }
     setBusy(true);
     ++coverRequest;
     $("save").disabled = false;
@@ -240,7 +245,7 @@
     resultImage = "";
     document.body.classList.remove("has-result");
     for (const key of ["paper", "ink", "accent"]) document.body.style.removeProperty("--album-" + key);
-    document.querySelector('meta[name="theme-color"]').content = "#ff963f";
+    document.querySelector('meta[name="theme-color"]').content = "#fff2e6";
     els.heading.textContent = landingTitle;
     els.card.hidden = true;
     els.idle.hidden = false;
