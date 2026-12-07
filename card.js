@@ -24,6 +24,8 @@ const posterEditions = {
 function showPoster(canvas) {
   const dialog = document.getElementById("posterDialog");
   document.getElementById("posterImage").src = canvas.toDataURL("image/png");
+  document.getElementById("posterImage").hidden = false;
+  document.getElementById("posterStatus").textContent = "이미지를 길게 눌러 사진에 저장하세요.";
   if (!dialog.open) dialog.showModal();
 }
 document.getElementById("closePoster").onclick = () => document.getElementById("posterDialog").close();

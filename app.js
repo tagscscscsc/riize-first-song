@@ -48,37 +48,35 @@
     });
   }
 
-  const albums = [...new Map(ALL.map(song => [song.album, song])).values()];
-  const track = $("reelTrack");
-  function fillReel(items) {
-    track.replaceChildren(...items.map(song => {
+  const thumbnails = new Map();
+  const thumbnail = song => song.artwork.replace("600x600bb", "240x240bb");
+  if (!reduceMotion) {
+    for (const song of ALL) {
+      if (thumbnails.has(song.artwork)) continue;
       const img = new Image();
-      img.alt = "";
-      img.src = song.artwork.replace("600x600bb", "240x240bb");
-      return img;
-    }));
+      img.src = thumbnail(song);
+      thumbnails.set(song.artwork, img);
+    }
   }
-  fillReel(albums);
   async function runShuffle(winner) {
     els.card.hidden = true;
     els.idle.hidden = false;
-    const items = albums.filter(album => album.album !== winner.album);
-    for (let i = items.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [items[i], items[j]] = [items[j], items[i]];
+    $("clover").hidden = true;
+    $("shufflePreview").hidden = false;
+    let previous = null;
+    function display(item) {
+      $("shuffleCover").src = thumbnail(item);
+      $("shuffleSong").textContent = item.title;
+      previous = item;
     }
-    items.push(winner);
-    fillReel(items);
-    const step = track.children[0].offsetWidth + parseFloat(getComputedStyle(track).gap);
-    const center = -track.children[0].offsetWidth / 2;
-    const animation = track.animate([
-      { transform: "translateX(" + center + "px)" },
-      { transform: "translateX(" + (center - step * (items.length - 1)) + "px)" }
-    ], { duration: 1750, easing: "cubic-bezier(.16,.65,.22,1)", fill: "forwards" });
-    await animation.finished;
-    // Keep the winning cover centered while the full-resolution image loads.
-    track.style.transform = animation.effect.getKeyframes()[1].transform;
-    animation.cancel();
+    for (let i = 0; i < 14; i++) {
+      const loaded = ALL.filter(s => s.album !== previous?.album && thumbnails.get(s.artwork)?.naturalWidth);
+      const candidates = loaded.length ? loaded : ALL.filter(s => s !== previous);
+      display(candidates[Math.floor(Math.random() * candidates.length)]);
+      await new Promise(resolve => setTimeout(resolve, 75 + i * 7));
+    }
+    display(winner);
+    await new Promise(resolve => setTimeout(resolve, 180));
   }
 
   function listenLinks(song) {
@@ -205,6 +203,10 @@
     const song = current;
     const button = $("save");
     button.disabled = true;
+    const dialog = $("posterDialog");
+    $("posterImage").hidden = true;
+    $("posterStatus").textContent = "포스터 이미지를 만드는 중이에요…";
+    dialog.showModal();
     try {
       await document.fonts.ready;
       const wrap = document.querySelector(".wrap");
@@ -213,6 +215,8 @@
         scale: Math.max(2, 1080 / wrap.clientWidth),
         useCORS: true,
         logging: false,
+        imageTimeout: 7000,
+        ignoreElements: element => element.id === "posterDialog",
         onclone(doc, copy) {
           // Resolve modern color-mix tokens to the poster inks supported by the PNG renderer.
           copy.style.setProperty("--card-line", "var(--album-ink)");
@@ -224,7 +228,25 @@
           for (const panel of copy.querySelectorAll(".stage, .card")) {
             Object.assign(panel.style, { border: "none", boxShadow: "none", background: "transparent", borderRadius: "0" });
           }
-          copy.querySelector(".card").style.animation = "none";
+          const card = copy.querySelector(".card");
+          card.style.animation = "none";
+          // Bake the shadow into a transparent underlay for renderers that omit CSS box-shadow.
+          const art = card.querySelector(".cover-wrap");
+          const shadow = doc.createElement("canvas");
+          const pad = 30;
+          shadow.width = art.offsetWidth + pad * 2;
+          shadow.height = art.offsetHeight + pad * 2;
+          const brush = shadow.getContext("2d");
+          brush.shadowColor = "rgba(20,25,24,.42)";
+          brush.shadowBlur = 18;
+          brush.shadowOffsetY = 9;
+          brush.fillStyle = getComputedStyle(document.body).backgroundColor;
+          brush.beginPath();
+          brush.roundRect(pad, pad, art.offsetWidth, art.offsetHeight, parseFloat(doc.defaultView.getComputedStyle(art).borderRadius));
+          brush.fill();
+          card.style.position = "relative";
+          Object.assign(shadow.style, {position:"absolute", left:(art.offsetLeft-pad)+"px", top:(art.offsetTop-pad)+"px"});
+          card.insertBefore(shadow, art);
           copy.style.paddingTop = "20px";
           copy.style.paddingBottom = "24px";
           copy.style.minHeight = "0";
@@ -235,9 +257,9 @@
           }
         }
       });
-      if (current === song && !busy) showPoster(canvas);
+      if (current === song && !busy && dialog.open) showPoster(canvas);
     } catch {
-      toast("이미지를 만들지 못했어요. 다시 시도해 주세요.");
+      if (dialog.open) $("posterStatus").textContent = "이미지를 만들지 못했어요. 창을 닫고 다시 시도해 주세요.";
     } finally {
       button.disabled = false;
     }
