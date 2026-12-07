@@ -79,6 +79,15 @@
     }
   }
 
+  function listenLinks(song) {
+    const q = encodeURIComponent(`RIIZE ${song.title}`);
+    return [
+      ["멜론", `https://www.melon.com/song/detail.htm?songId=${song.melonId}`],
+      ["Spotify", `https://open.spotify.com/track/${song.spotifyId}`],
+      ["YouTube", `https://www.youtube.com/results?search_query=${q}`],
+    ];
+  }
+
   function render(song, mode, coverOk) {
     const [, paper, ink, accent] = posterEditions[song.album] || posterEditions.Memories;
     const body = document.body;
@@ -111,6 +120,17 @@
     }
 
 
+
+    $("listen").replaceChildren(
+      ...listenLinks(song).map(([label, href]) => {
+        const a = document.createElement("a");
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = `${label}에서 듣기`;
+        return a;
+      })
+    );
 
     els.idle.hidden = true;
     els.shuffle.hidden = true;
